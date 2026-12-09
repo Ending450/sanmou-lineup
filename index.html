@@ -13,22 +13,20 @@
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
 header{display:flex;gap:14px;align-items:center;padding:12px 18px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
-h1{font-size:16px;margin:0;letter-spacing:.5px}
-h1 span{color:var(--gold)}
+h1{font-size:16px;margin:0;letter-spacing:.5px}h1 span{color:var(--gold)}
 nav{display:flex;gap:6px;margin-left:auto}
 nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 13px;border-radius:6px;cursor:pointer;font-size:13px}
 nav button.on{background:var(--gold);border-color:var(--gold);color:#161a21;font-weight:700}
 main{padding:16px 18px 70px;max-width:1280px;margin:0 auto}
 section{display:none}section.on{display:block}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px;margin-bottom:14px}
-.card h2{margin:0 0 10px;font-size:14px;display:flex;gap:10px;align-items:center}
+.card h2{margin:0 0 10px;font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .card h2 .n{background:var(--panel2);border:1px solid var(--line);color:var(--gold);width:22px;height:22px;border-radius:5px;display:inline-grid;place-items:center;font-size:12px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 button.act{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:7px 13px;border-radius:6px;cursor:pointer;font-size:13px}
 button.act:hover{border-color:var(--gold);color:var(--gold)}
 button.primary{background:var(--gold);border-color:var(--gold);color:#161a21;font-weight:700}
-button:disabled{opacity:.45;cursor:not-allowed}
-.muted{color:var(--muted);font-size:12.5px}
+.muted,.kv{color:var(--muted);font-size:12.5px}
 .tag{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11.5px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
 .camp{display:inline-block;padding:1px 6px;border-radius:4px;font-size:11.5px;color:#fff}
 .camp.魏{background:var(--wei)}.camp.蜀{background:var(--shu)}.camp.吴{background:var(--wu)}.camp.群{background:var(--qun)}
@@ -39,31 +37,33 @@ button:disabled{opacity:.45;cursor:not-allowed}
 .offer{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:12px}
 .offer.best{border-color:var(--gold);box-shadow:0 0 0 1px rgba(232,176,75,.25)}
 .offer h3{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between;align-items:center}
-.score{font-weight:700;font-size:13px}
+.slot3{display:flex;flex-direction:column;gap:6px}
 .teams{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
 @media(max-width:900px){.teams{grid-template-columns:1fr}}
 .team{background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:11px}
 .team h4{margin:0 0 8px;font-size:13px;display:flex;justify-content:space-between}
 .hrow{display:flex;gap:7px;align-items:center;padding:5px 0;border-bottom:1px dashed #232a34;font-size:12.5px}
 .hrow:last-child{border-bottom:none}
-.hrow .nm{font-weight:600;min-width:64px}
+.hrow .nm{font-weight:600;min-width:60px}
 .skills{margin-left:auto;color:var(--muted);font-size:11.5px;text-align:right}
 table{width:100%;border-collapse:collapse;font-size:13px}
 th,td{padding:7px 9px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
 th{color:var(--muted);font-size:12px;font-weight:500;background:var(--panel);position:sticky;top:56px}
-input[type=text],select{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:6px 9px;border-radius:6px;font-size:12.5px;outline:none;font-family:inherit}
+input[type=text],select{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:6px 9px;border-radius:6px;font-size:12.5px;outline:none;font-family:inherit;width:100%}
 input[type=text]:focus,select:focus{border-color:var(--gold)}
-.cmb{position:relative;flex:1;min-width:120px}
-.cmb input{width:100%}
-.cmb-list{position:absolute;left:0;top:calc(100% + 4px);min-width:240px;max-width:340px;max-height:240px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;z-index:60;display:none;box-shadow:0 12px 26px rgba(0,0,0,.5)}
+.cmb{position:relative;flex:1;min-width:140px}
+.cmb-list{position:absolute;left:0;top:calc(100% + 4px);min-width:260px;max-width:360px;max-height:230px;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:8px;z-index:60;display:none;box-shadow:0 12px 26px rgba(0,0,0,.5)}
 .cmb-list.on{display:block}
 .cmb-item{padding:6px 10px;font-size:12.5px;cursor:pointer}
 .cmb-item:hover,.cmb-item.sel{background:#232b36}
 .msg{padding:9px 12px;border-radius:8px;font-size:13px;margin:10px 0}
 .msg.ok{background:#122a22;border:1px solid #2d6b55;color:#7ee0bd}
 .msg.warn{background:#2a1c12;border:1px solid #6b4423;color:#f0b27a}
+.steps{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 12px}
+.step{padding:4px 10px;border-radius:6px;font-size:12px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.step.cur{border-color:var(--gold);color:var(--gold);font-weight:700}
+.step.done{border-color:#2d6b55;color:#7ee0bd}
 footer{color:var(--muted);font-size:12px;padding:20px;text-align:center;border-top:1px solid var(--line)}
-.kv{color:var(--muted);font-size:12px}
 </style>
 </head>
 <body>
@@ -74,105 +74,133 @@ footer{color:var(--muted);font-size:12px;padding:20px;text-align:center;border-t
     <button class="on" data-tab="play">演武</button>
     <button data-tab="heroes">武将库</button>
     <button data-tab="skills">战法库</button>
-    <button data-tab="data">数据</button>
+    <button data-tab="rules">规则</button>
   </nav>
 </header>
 
 <main>
-  <!-- ================= 演武 ================= -->
-  <section id="play" class="on">
-    <div class="card">
-      <h2><span class="n">1</span>初始池 <span class="kv" id="initInfo"></span></h2>
-      <div class="kv">本期演武大会给你的 4 名初始武将 + 8 个初始战法。</div>
-      <div class="pool" id="initHeroes"></div>
-      <div class="pool" id="initSkills"></div>
-      <div class="row" style="margin-top:10px">
-        <button class="act" id="btnLoadPreset">载入本期初始池</button>
-        <button class="act" id="btnAddHero">＋ 加武将</button>
-        <button class="act" id="btnAddSkill">＋ 加战法</button>
-        <button class="act primary" id="btnStart">开始演武</button>
-      </div>
+<section id="play" class="on">
+  <!-- 1 初始池 -->
+  <div class="card">
+    <h2><span class="n">0</span>初始池 <span class="kv" id="initInfo"></span></h2>
+    <div class="kv">周二预告阶段：1 名公用武将 + 抽到的 3 名个人武将，加本期 8 个公用战法。</div>
+    <div class="pool" id="initHeroes"></div>
+    <div class="pool" id="initSkills"></div>
+    <div class="row" style="margin-top:10px">
+      <button class="act" id="btnLoadPreset">载入本期初始池</button>
+      <button class="act" id="btnAddHero">＋ 加武将</button>
+      <button class="act" id="btnAddSkill">＋ 加战法</button>
+      <button class="act primary" id="btnStart">开始配置阵容</button>
     </div>
+  </div>
 
-    <div class="card" id="roundCard" style="display:none">
-      <h2><span class="n">2</span>第 <span id="roundNo">1</span> 轮 · 三选一</h2>
-      <div class="kv">把游戏里给你的 3 组候选录进来（每组 1 将 + 2 战法，没有的留空）。</div>
-      <div class="offers" id="offers" style="margin-top:10px"></div>
-      <div class="row" style="margin-top:12px">
-        <button class="act primary" id="btnAnalyze">分析这三组</button>
-        <button class="act" id="btnSkip">跳过本轮</button>
-        <span class="kv" id="roundTip"></span>
-      </div>
-      <div id="analyzeBox"></div>
+  <!-- 2 轮次 -->
+  <div class="card" id="roundCard" style="display:none">
+    <h2><span class="n">1</span>第 <span id="roundNo">1</span> / 7 轮 · <span id="roundType" style="color:var(--gold)"></span>
+      <span class="kv" id="roundNeed"></span></h2>
+    <div class="steps" id="steps"></div>
+    <div class="kv" id="roundDesc"></div>
+    <div class="offers" id="offers" style="margin-top:10px"></div>
+    <div class="row" style="margin-top:12px">
+      <button class="act primary" id="btnAnalyze">分析这三组</button>
+      <button class="act" id="btnSkip">跳过本轮</button>
+      <span class="kv" id="roundTip"></span>
     </div>
+    <div id="analyzeBox"></div>
+  </div>
 
-    <div class="card" id="teamsCard" style="display:none">
-      <h2><span class="n">3</span>三队排布 <span class="kv" id="teamsInfo"></span></h2>
-      <div class="row" style="margin-bottom:10px">
-        <button class="act" id="btnAuto">重新自动分配</button>
-        <button class="act" id="btnImg">导出图片</button>
-        <button class="act" id="btnReset">重新开始</button>
-      </div>
-      <div class="teams" id="teams"></div>
-      <div id="bondsBox"></div>
+  <!-- 2.5 支援位 -->
+  <div class="card" id="supportCard" style="display:none">
+    <h2><span class="n">2</span>支援位 <span class="kv">1 将 + 2 战法（可选）</span></h2>
+    <div class="kv">第 6 轮之后，可以额外指定 1 名武将 + 2 个非专属战法做支援。</div>
+    <div class="row" style="margin-top:10px">
+      <div class="cmb" data-kind="hero" data-role="sup" data-k="0"><input type="text" placeholder="支援武将" value=""><div class="cmb-list"></div></div>
+      <div class="cmb" data-kind="skill" data-role="sup" data-k="1"><input type="text" placeholder="支援战法 1" value=""><div class="cmb-list"></div></div>
+      <div class="cmb" data-kind="skill" data-role="sup" data-k="2"><input type="text" placeholder="支援战法 2" value=""><div class="cmb-list"></div></div>
+      <button class="act" id="btnSupport">加入支援</button>
     </div>
-  </section>
+  </div>
 
-  <!-- ================= 武将库 ================= -->
-  <section id="heroes">
-    <div class="card">
-      <div class="row">
-        <input type="text" id="hQ" placeholder="搜索武将名 / 自带战法">
-        <select id="hCamp"><option value="">全部阵营</option><option>魏</option><option>蜀</option><option>吴</option><option>群</option></select>
-        <select id="hTroop"><option value="">全部兵种</option><option>盾</option><option>弓</option><option>骑</option><option>枪</option></select>
-        <select id="hSeason"><option value="">全部赛季</option></select>
-        <span class="kv" id="hCount"></span>
-      </div>
+  <!-- 3 三队 -->
+  <div class="card" id="teamsCard" style="display:none">
+    <h2><span class="n">3</span>三队排布 <span class="kv" id="teamsInfo"></span></h2>
+    <div class="row" style="margin-bottom:10px">
+      <button class="act" id="btnAuto">重新自动分配</button>
+      <button class="act" id="btnImg">导出图片</button>
+      <button class="act" id="btnReset">重新开始</button>
+      <span class="kv">仓库：<span id="poolInfo"></span></span>
     </div>
-    <table><thead><tr><th>武将</th><th>阵营</th><th>兵种</th><th>自带战法</th><th>武/智/统/先</th><th>赛季</th></tr></thead><tbody id="hBody"></tbody></table>
-  </section>
+    <div class="teams" id="teams"></div>
+    <div id="bondsBox"></div>
+  </div>
 
-  <!-- ================= 战法库 ================= -->
-  <section id="skills">
-    <div class="card">
-      <div class="row">
-        <input type="text" id="sQ" placeholder="搜索战法名 / 效果">
-        <select id="sType"><option value="">全部类型</option><option>主动</option><option>被动</option><option>指挥</option><option>追击</option></select>
-        <select id="sSeason"><option value="">全部赛季</option></select>
-        <span class="kv" id="sCount"></span>
-      </div>
-    </div>
-    <table><thead><tr><th>战法</th><th>类型</th><th>品质</th><th>几率</th><th>效果</th></tr></thead><tbody id="sBody"></tbody></table>
-  </section>
+  <!-- 4 仓库 -->
+  <div class="card" id="poolCard" style="display:none">
+    <h2><span class="n">4</span>武将 / 战法仓库</h2>
+    <div class="pool" id="poolHeroes"></div>
+    <div class="pool" id="poolSkills"></div>
+  </div>
+</section>
 
-  <!-- ================= 数据 ================= -->
-  <section id="data">
-    <div class="card">
-      <h2>数据来源</h2>
-      <p class="muted">
-        武将、战法、缘分数据来自开源项目 <b>演武参谋</b>（<a href="https://github.com/liamqma/sanmou-yanwu" target="_blank" style="color:var(--gold)">liamqma/sanmou-yanwu</a>）公开的
-        <code>game-data/database.json</code>，赛季 18。战报语料 CC BY 4.0，卡片美术版权归原权利方。<br>
-        兵种克制数据来自九游《三国谋定天下兵种怎么克制》（2025-08-09）。
-      </p>
-      <div class="kv" id="dataStat"></div>
-    </div>
-    <div class="card">
-      <h2>评分算法（可自己核对）</h2>
-      <p class="muted">
-        队伍分 = 属性 35% + 战法品质 30% + 类型搭配 15% + 兵种协同 10% + 阵营加成 10% + 缘分加分<br>
-        这是<b>规则粗排</b>，不是胜率模型。它的作用是：帮你在 3 组候选里排除明显亏的那组。
-      </p>
-      <p class="muted">兵种克制：弓 → 枪 → 骑 → 盾 → 弓，克制方 +15% 伤害。</p>
-    </div>
-  </section>
+<section id="heroes">
+  <div class="card"><div class="row">
+    <input type="text" id="hQ" placeholder="搜索武将名 / 自带战法">
+    <select id="hCamp"><option value="">全部阵营</option><option>魏</option><option>蜀</option><option>吴</option><option>群</option></select>
+    <select id="hTroop"><option value="">全部兵种</option><option>盾</option><option>弓</option><option>骑</option><option>枪</option></select>
+    <select id="hSeason"><option value="">全部赛季</option></select>
+    <span class="kv" id="hCount"></span>
+  </div></div>
+  <table><thead><tr><th>武将</th><th>阵营</th><th>兵种</th><th>自带战法</th><th>武/智/统/先</th><th>赛季</th></tr></thead><tbody id="hBody"></tbody></table>
+</section>
+
+<section id="skills">
+  <div class="card"><div class="row">
+    <input type="text" id="sQ" placeholder="搜索战法名 / 效果">
+    <select id="sType"><option value="">全部类型</option><option>主动</option><option>被动</option><option>指挥</option><option>追击</option></select>
+    <select id="sSeason"><option value="">全部赛季</option></select>
+    <span class="kv" id="sCount"></span>
+  </div></div>
+  <table><thead><tr><th>战法</th><th>类型</th><th>品质</th><th>几率</th><th>效果</th></tr></thead><tbody id="sBody"></tbody></table>
+</section>
+
+<section id="rules">
+  <div class="card">
+    <h2>演武大会流程（照实做成 7 轮）</h2>
+    <table>
+      <tr><th>轮次</th><th>内容</th></tr>
+      <tr><td>初始</td><td>1 名公用武将 + 抽 3 名个人武将（共 4 将）+ 8 个公用战法</td></tr>
+      <tr><td>第 1 轮</td><td>3 组 × 3 名武将，选 1 组</td></tr>
+      <tr><td>第 2 轮</td><td>3 组 × 3 个战法，选 1 组</td></tr>
+      <tr><td>第 3 轮</td><td>3 组 × 3 个战法，选 1 组</td></tr>
+      <tr><td>第 4 轮</td><td>3 组 × 3 名武将，选 1 组</td></tr>
+      <tr><td>第 5 轮</td><td>3 组 × 3 个战法，选 1 组</td></tr>
+      <tr><td>第 6 轮</td><td>3 组 × 3 个战法，选 1 组</td></tr>
+      <tr><td>第 7 轮</td><td>锦囊：三选一（重摇 1 名非支援武将 / 重摇 2 个非支援战法 / 加 1 个紫色支援战法）</td></tr>
+      <tr><td>支援位</td><td>额外 1 名武将 + 2 个非专属战法</td></tr>
+    </table>
+    <p class="muted">6 轮选完 = 10 名武将 + 20 个战法；三队各 3 将，共上阵 9 人。</p>
+  </div>
+  <div class="card">
+    <h2>评分算法（可核对）</h2>
+    <p class="muted">
+      队伍分 = 属性 35% + 战法品质 30% + 类型搭配 15% + 兵种协同 10% + 阵营加成 10% + 缘分 5%<br>
+      同阵营 2 人 +5%、3 人 +10%；3 同兵种吃满同兵种增益；弓→枪→骑→盾→弓，克制方 +15% 伤害。<br>
+      <b>这是规则粗排，不是胜率模型</b>，只用来在 3 组候选里排除明显亏的那组。
+    </p>
+  </div>
+  <div class="card">
+    <h2>数据来源</h2>
+    <p class="muted">武将/战法/缘分：开源项目 <a href="https://github.com/liamqma/sanmou-yanwu" target="_blank" style="color:var(--gold)">演武参谋</a> 的 game-data（S18，CC BY 4.0 语料，卡面版权归原权利方）。兵种克制：九游《兵种怎么克制》。</p>
+    <div class="kv" id="dataStat"></div>
+  </div>
+</section>
 </main>
-
 <footer>三谋演武助手 · 纯本地单文件 · 数据存浏览器 localStorage · 与游戏官方无关</footer>
+
 <script>
 const DB = {"heroes":[{"name":"南华老仙","camp":"群","troop":"盾","skill":"太平授道","growth":{"wu":77.25,"zhi":229.1,"tong":194.6,"xian":139.4},"season":18},{"name":"蒋钦2","camp":"吴","troop":"弓","skill":"横江破阵","growth":{"wu":192.25,"zhi":192.25,"tong":179.35,"xian":136.1},"season":18},{"name":"钟会","camp":"魏","troop":"盾","skill":"怀锋献策","growth":{"wu":205.95,"zhi":207.85,"tong":216.8,"xian":167.35},"season":17},{"name":"王平","camp":"蜀","troop":"弓","skill":"无当飞军","growth":{"wu":174.5,"zhi":142.65,"tong":206.4,"xian":138.05},"season":17},{"name":"刘禅","camp":"蜀","troop":"弓","skill":"释权御下","growth":{"wu":70,"zhi":157,"tong":206,"xian":128},"season":16},{"name":"糜夫人","camp":"蜀","troop":"弓","skill":"托孤赴义","growth":{"wu":101,"zhi":186,"tong":160,"xian":174},"season":16},{"name":"孙坚2","camp":"群","troop":"盾","skill":"诛凶殄逆","growth":{"wu":224,"zhi":140,"tong":206,"xian":172},"season":13},{"name":"木鹿大王","camp":"群","troop":"骑","skill":"驱兽御象","growth":{"wu":128,"zhi":208,"tong":162,"xian":178},"season":13},{"name":"陆抗","camp":"吴","troop":"弓","skill":"决堰倾涛","growth":{"wu":156,"zhi":226,"tong":194,"xian":148},"season":12},{"name":"诸葛瑾","camp":"吴","troop":"弓","skill":"慎思笃行","growth":{"wu":63,"zhi":210,"tong":189,"xian":138},"season":12},{"name":"孟获","camp":"群","troop":"盾","skill":"雄护南疆","growth":{"wu":192,"zhi":96,"tong":218,"xian":164},"season":11},{"name":"祝融","camp":"群","troop":"骑","skill":"南疆烈刃","growth":{"wu":223,"zhi":113,"tong":179,"xian":181},"season":11},{"name":"魏延","camp":"蜀","troop":"盾","skill":"子午奇谋","growth":{"wu":238,"zhi":165,"tong":200,"xian":130},"season":10},{"name":"卞夫人","camp":"魏","troop":"弓","skill":"素衣约俭","growth":{"wu":30,"zhi":204,"tong":187,"xian":125},"season":10},{"name":"曹丕","camp":"魏","troop":"弓","skill":"权御九锡","growth":{"wu":162,"zhi":200,"tong":199,"xian":135},"season":9},{"name":"高顺","camp":"群","troop":"盾","skill":"誓死无退","growth":{"wu":197,"zhi":112,"tong":209,"xian":154},"season":9},{"name":"凌统","camp":"吴","troop":"骑","skill":"旋略勇进","growth":{"wu":201,"zhi":103,"tong":153,"xian":199},"season":9},{"name":"诸葛亮2","camp":"蜀","troop":"盾","skill":"星罗棋布","growth":{"wu":79,"zhi":260,"tong":205,"xian":138},"season":8},{"name":"张春华","camp":"魏","troop":"盾","skill":"荼蘼心计","growth":{"wu":59,"zhi":195,"tong":189,"xian":140},"season":8},{"name":"张昭","camp":"吴","troop":"弓","skill":"直谏固政","growth":{"wu":27,"zhi":207,"tong":158,"xian":168},"season":8},{"name":"皇甫嵩2","camp":"群","troop":"盾","skill":"兵动若神","growth":{"wu":172,"zhi":174,"tong":218,"xian":152},"season":7},{"name":"朱儁","camp":"群","troop":"弓","skill":"围师必阙","growth":{"wu":168,"zhi":199,"tong":202,"xian":164},"season":7},{"name":"张宁","camp":"群","troop":"弓","skill":"太平余响","growth":{"wu":88,"zhi":215,"tong":231,"xian":149},"season":7},{"name":"王异","camp":"魏","troop":"枪","skill":"巧策引锋","growth":{"wu":27,"zhi":227,"tong":184,"xian":166},"season":6},{"name":"袁术","camp":"群","troop":"盾","skill":"僭号天子","growth":{"wu":160,"zhi":172,"tong":203,"xian":166},"season":6},{"name":"马腾","camp":"群","troop":"骑","skill":"雄踞西凉","growth":{"wu":178,"zhi":92,"tong":202,"xian":176},"season":6},{"name":"姜维","camp":"蜀","troop":"枪","skill":"九伐中原","growth":{"wu":209,"zhi":225,"tong":182,"xian":166},"season":5},{"name":"步练师","camp":"吴","troop":"盾","skill":"淑懿之德","growth":{"wu":51,"zhi":204,"tong":174,"xian":183},"season":5},{"name":"荀攸","camp":"魏","troop":"弓","skill":"十二奇策","growth":{"wu":68,"zhi":225,"tong":164,"xian":156},"season":5},{"name":"左慈","camp":"群","troop":"盾","skill":"云行雨施","growth":{"wu":30,"zhi":232,"tong":184,"xian":143},"season":4},{"name":"关银屏","camp":"蜀","troop":"骑","skill":"虎啸生威","growth":{"wu":223,"zhi":105,"tong":170,"xian":193},"season":4},{"name":"于吉","camp":"群","troop":"弓","skill":"风急雨晦","growth":{"wu":22,"zhi":216,"tong":159,"xian":175},"season":4},{"name":"曹纯","camp":"魏","troop":"骑","skill":"天下骁锐","growth":{"wu":190,"zhi":99,"tong":186,"xian":167},"season":4},{"name":"司马懿","camp":"魏","troop":"盾","skill":"鹰视狼顾","growth":{"wu":85,"zhi":245,"tong":209,"xian":117},"season":3},{"name":"乐进","camp":"魏","troop":"盾","skill":"每战先登","growth":{"wu":219,"zhi":95,"tong":186,"xian":197},"season":3},{"name":"庞统","camp":"蜀","troop":"弓","skill":"连环计","growth":{"wu":79,"zhi":236,"tong":162,"xian":126},"season":3},{"name":"甘夫人","camp":"蜀","troop":"盾","skill":"皇思淑仁","growth":{"wu":39,"zhi":190,"tong":179,"xian":166},"season":3},{"name":"周泰","camp":"吴","troop":"盾","skill":"不屈意志","growth":{"wu":155,"zhi":88,"tong":212,"xian":129},"season":3},{"name":"公孙瓒","camp":"群","troop":"盾","skill":"威震塞外","growth":{"wu":190,"zhi":172,"tong":189,"xian":200},"season":3},{"name":"贾诩","camp":"魏","troop":"盾","skill":"诡道玄机","growth":{"wu":68,"zhi":230,"tong":159,"xian":149},"season":2},{"name":"陆逊","camp":"吴","troop":"盾","skill":"火烧连营","growth":{"wu":86,"zhi":228,"tong":183,"xian":125},"season":2},{"name":"张辽","camp":"魏","troop":"盾","skill":"风袭逍遥","growth":{"wu":228,"zhi":160,"tong":191,"xian":205},"season":2},{"name":"马云禄","camp":"蜀","troop":"骑","skill":"红妆缭乱","growth":{"wu":214,"zhi":109,"tong":164,"xian":208},"season":2},{"name":"陈宫","camp":"群","troop":"盾","skill":"智令从计","growth":{"wu":81,"zhi":213,"tong":162,"xian":152},"season":2},{"name":"法正","camp":"蜀","troop":"弓","skill":"睹事知机","growth":{"wu":66,"zhi":217,"tong":157,"xian":180},"season":2},{"name":"田丰","camp":"群","troop":"盾","skill":"荐计阻敌","growth":{"wu":65,"zhi":185,"tong":141,"xian":162},"season":2},{"name":"曹操","camp":"魏","troop":"盾","skill":"乱世奸雄","growth":{"wu":135,"zhi":206,"tong":221,"xian":134},"season":1},{"name":"许褚","camp":"魏","troop":"盾","skill":"裸衣血战","growth":{"wu":238,"zhi":65,"tong":169,"xian":186},"season":1},{"name":"典韦","camp":"魏","troop":"盾","skill":"古之恶来","growth":{"wu":246,"zhi":59,"tong":193,"xian":169},"season":1},{"name":"郭嘉","camp":"魏","troop":"盾","skill":"算无遗策","growth":{"wu":46,"zhi":242,"tong":169,"xian":135},"season":1},{"name":"于禁","camp":"魏","troop":"盾","skill":"持军毅重","growth":{"wu":156,"zhi":106,"tong":195,"xian":112},"season":1},{"name":"荀彧","camp":"魏","troop":"盾","skill":"建计举人","growth":{"wu":46,"zhi":242,"tong":150,"xian":132},"season":1},{"name":"张郃","camp":"魏","troop":"盾","skill":"大破街亭","growth":{"wu":221,"zhi":116,"tong":187,"xian":154},"season":1},{"name":"邓艾","camp":"魏","troop":"盾","skill":"屯田令","growth":{"wu":175,"zhi":196,"tong":178,"xian":145},"season":1},{"name":"徐晃","camp":"魏","troop":"盾","skill":"长驱直入","growth":{"wu":222,"zhi":119,"tong":185,"xian":171},"season":1},{"name":"夏侯渊","camp":"魏","troop":"骑","skill":"神速奔袭","growth":{"wu":215,"zhi":93,"tong":180,"xian":221},"season":1},{"name":"程昱","camp":"魏","troop":"盾","skill":"勇冠贲育","growth":{"wu":73,"zhi":222,"tong":162,"xian":174},"season":1},{"name":"夏侯惇","camp":"魏","troop":"盾","skill":"刚烈","growth":{"wu":210,"zhi":118,"tong":205,"xian":152},"season":1},{"name":"曹仁","camp":"魏","troop":"盾","skill":"固镇襄樊","growth":{"wu":142,"zhi":148,"tong":219,"xian":114},"season":1},{"name":"甄洛","camp":"魏","troop":"盾","skill":"流风回雪","growth":{"wu":33,"zhi":201,"tong":176,"xian":126},"season":1},{"name":"刘备","camp":"蜀","troop":"盾","skill":"携民渡江","growth":{"wu":145,"zhi":198,"tong":205,"xian":131},"season":1},{"name":"关羽","camp":"蜀","troop":"盾","skill":"威震华夏","growth":{"wu":244,"zhi":147,"tong":200,"xian":189},"season":1},{"name":"张飞","camp":"蜀","troop":"盾","skill":"万人之敌","growth":{"wu":247,"zhi":112,"tong":182,"xian":183},"season":1},{"name":"诸葛亮","camp":"蜀","troop":"弓","skill":"草船借箭","growth":{"wu":74,"zhi":260,"tong":215,"xian":132},"season":1},{"name":"徐庶","camp":"蜀","troop":"盾","skill":"折节学问","growth":{"wu":183,"zhi":224,"tong":165,"xian":194},"season":1},{"name":"黄忠","camp":"蜀","troop":"盾","skill":"定军扬威","growth":{"wu":228,"zhi":131,"tong":178,"xian":159},"season":1},{"name":"黄月英","camp":"蜀","troop":"弓","skill":"木牛流马","growth":{"wu":46,"zhi":212,"tong":166,"xian":136},"season":1},{"name":"赵云","camp":"蜀","troop":"盾","skill":"七进七出","growth":{"wu":237,"zhi":146,"tong":204,"xian":170},"season":1},{"name":"马超","camp":"蜀","troop":"盾","skill":"纵马横枪","growth":{"wu":244,"zhi":103,"tong":181,"xian":189},"season":1},{"name":"孙权","camp":"吴","troop":"盾","skill":"虎踞江东","growth":{"wu":176,"zhi":190,"tong":196,"xian":179},"season":1},{"name":"孙策","camp":"吴","troop":"盾","skill":"制霸江东","growth":{"wu":229,"zhi":136,"tong":206,"xian":188},"season":1},{"name":"孙尚香","camp":"吴","troop":"盾","skill":"弓腰姬","growth":{"wu":215,"zhi":124,"tong":172,"xian":179},"season":1},{"name":"小乔","camp":"吴","troop":"盾","skill":"天香","growth":{"wu":40,"zhi":191,"tong":162,"xian":181},"season":1},{"name":"大乔","camp":"吴","troop":"盾","skill":"国色","growth":{"wu":40,"zhi":192,"tong":183,"xian":113},"season":1},{"name":"鲁肃","camp":"吴","troop":"盾","skill":"划湘分荆","growth":{"wu":89,"zhi":217,"tong":173,"xian":175},"season":1},{"name":"甘宁","camp":"吴","troop":"盾","skill":"锦帆渠魁","growth":{"wu":225,"zhi":144,"tong":186,"xian":188},"season":1},{"name":"周瑜","camp":"吴","troop":"盾","skill":"临机制胜","growth":{"wu":120,"zhi":238,"tong":195,"xian":140},"season":1},{"name":"程普","camp":"吴","troop":"盾","skill":"兴王定霸","growth":{"wu":151,"zhi":151,"tong":196,"xian":136},"season":1},{"name":"吕蒙","camp":"吴","troop":"盾","skill":"白衣渡江","growth":{"wu":179,"zhi":214,"tong":184,"xian":176},"season":1},{"name":"太史慈","camp":"吴","troop":"盾","skill":"弦无虛发","growth":{"wu":223,"zhi":149,"tong":194,"xian":195},"season":1},{"name":"黄盖","camp":"吴","troop":"盾","skill":"苦肉计","growth":{"wu":166,"zhi":165,"tong":212,"xian":169},"season":1},{"name":"孙坚","camp":"吴","troop":"盾","skill":"武烈破虏","growth":{"wu":199,"zhi":117,"tong":217,"xian":150},"season":1},{"name":"吕布","camp":"群","troop":"盾","skill":"骁勇无前","growth":{"wu":260,"zhi":70,"tong":179,"xian":192},"season":1},{"name":"蔡文姬","camp":"群","troop":"盾","skill":"悲愤诗","growth":{"wu":29,"zhi":211,"tong":166,"xian":174},"season":1},{"name":"袁绍","camp":"群","troop":"盾","skill":"合聚群雄","growth":{"wu":170,"zhi":173,"tong":197,"xian":170},"season":1},{"name":"李儒","camp":"群","troop":"盾","skill":"鸩饮毒弑","growth":{"wu":43,"zhi":217,"tong":155,"xian":150},"season":1},{"name":"张角","camp":"群","troop":"盾","skill":"黄天当立","growth":{"wu":55,"zhi":228,"tong":195,"xian":131},"season":1},{"name":"华雄","camp":"群","troop":"盾","skill":"耀武扬威","growth":{"wu":213,"zhi":73,"tong":168,"xian":195},"season":1},{"name":"颜良","camp":"群","troop":"盾","skill":"膂力过人","growth":{"wu":215,"zhi":85,"tong":169,"xian":193},"season":1},{"name":"文丑","camp":"群","troop":"盾","skill":"交锋震威","growth":{"wu":216,"zhi":76,"tong":167,"xian":184},"season":1},{"name":"华佗","camp":"群","troop":"盾","skill":"麻沸散","growth":{"wu":29,"zhi":212,"tong":140,"xian":133},"season":1},{"name":"貂蝉","camp":"群","troop":"盾","skill":"闭月","growth":{"wu":39,"zhi":204,"tong":176,"xian":147},"season":1},{"name":"庞德","camp":"群","troop":"盾","skill":"陷阵蹈难","growth":{"wu":214,"zhi":107,"tong":170,"xian":195},"season":1},{"name":"董卓","camp":"群","troop":"盾","skill":"权倾朝野","growth":{"wu":200,"zhi":151,"tong":205,"xian":172},"season":1},{"name":"邹氏","camp":"群","troop":"盾","skill":"顾盼生姿","growth":{"wu":28,"zhi":178,"tong":163,"xian":142},"season":1},{"name":"关平","camp":"蜀","troop":"盾","skill":"龙吟四海","growth":{"wu":217,"zhi":97,"tong":176,"xian":181},"season":1},{"name":"周仓","camp":"蜀","troop":"盾","skill":"忠烈勇武","growth":{"wu":166,"zhi":116,"tong":202,"xian":158},"season":1},{"name":"徐盛","camp":"吴","troop":"盾","skill":"百里疑城","growth":{"wu":162,"zhi":173,"tong":201,"xian":103},"season":1},{"name":"张梁","camp":"群","troop":"盾","skill":"妖武","growth":{"wu":202,"zhi":70,"tong":199,"xian":167},"season":1},{"name":"张宝","camp":"群","troop":"盾","skill":"妖风大作","growth":{"wu":77,"zhi":203,"tong":177,"xian":144},"season":1},{"name":"郝昭","camp":"魏","troop":"盾","skill":"千机重城","growth":{"wu":156,"zhi":188,"tong":206,"xian":132},"season":14},{"name":"王双","camp":"魏","troop":"骑","skill":"恃勇克敌","growth":{"wu":220,"zhi":94,"tong":164,"xian":200},"season":14},{"name":"周瑜2","camp":"吴","troop":"枪","skill":"焰燎江天","growth":{"wu":120,"zhi":244,"tong":210,"xian":148},"season":15},{"name":"吴国太","camp":"吴","troop":"盾","skill":"凤仪淑慎","growth":{"wu":88,"zhi":195,"tong":190,"xian":170},"season":15}],"skills":[{"name":"太平授道","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，给予全体友军《太平要术》，根据其最高属性获得不同战法：武力：斩将夺旗；智力：黄天惑心；统率：固若金汤；先攻：兵贵神速。友军每回合首次属性提升时，有50%概率（受智力影响），使其对敌军全体造成100%谋略伤害（受其提升的属性影响）。","season":18},{"name":"横江破阵","type":"指挥","quality":"橙","rate":100,"desc":"每回合开始时，对敌军兵力最低单体施加破绽，持续到回合结束：受击率固定为85%，每次受到主动战法或追击战法伤害后，受到伤害提升5%（受智力影响），可叠加5次，持续到回合结束，然后自身对其造成100%兵刃伤害。","season":18},{"name":"筹策夺锋","type":"主动","quality":"橙","rate":60,"desc":"准备1回合，提升自身8%智力，可叠加，持续2回合；并夺取敌军随机两人6%造成伤害提升效果（受智力影响），可叠加2次，持续2回合，随后对其造成300%谋略伤害。","season":18},{"name":"久砺成锋","type":"指挥","quality":"橙","rate":100,"desc":"战斗前3回合，我军全体受到伤害后，有50%概率使我军全体获得1层砥砺：受到伤害降低5%（受智力影响），可叠加10次，持续到回合结束。每回合结束时，我军全体每持有1层砥砺，连击率提升2%（受智力影响），可叠加10次，持续到战斗结束。","season":18},{"name":"怀锋献策","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始后，使随机一名队友（优先选择后排）属性提升，提升值为自身12%武力、智力（受统率影响），并使其获得施策状态：受到自带战法伤害降低10%（受统率影响），且每次造成兵刃伤害前，获得文韬；每次造成谋略伤害前，消耗1层文韬并使自身获得1层武略。第2回合起，施策目标每回合行动时，对敌军随机单体造成50%兵刃和谋略伤害（受双方武力、智力属性差影响），执行2次，分别有60%概率锁定敌军武力、智力最低单体，然后清除自身所有武略层数。","season":17},{"name":"无当飞军","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始后前3回合，使我军全体弓兵获得无当：造成伤害提升14%（受统率影响），无视兵种相克。且每次造成伤害后有35%概率（受统率影响）对目标施加伏矢：受到伤害提升4%，可叠加3层，持续到回合结束。回合结束时，王平对处于伏矢的敌军造成一次100%兵刃伤害（受统率影响，每存在一层伏矢，额外提升25%）。","season":17},{"name":"保境安民","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前2回合，自身与友军统率最低单体受到伤害时有50%概率降低20%（受智力影响），且第3回合起，受到伤害时恢复兵力（治疗率80%，受智力影响），治疗效果每回合最多触发4次，持续2回合。","season":17},{"name":"随机应变","type":"指挥","quality":"橙","rate":100,"desc":"第2回合起，每回合开始时有40%概率对敌军武力、智力最高单体施加应变：最高属性降低20点（受自身武力和智力影响），造成伤害降低10%（受统率影响），持续到回合结束，每回合应变效果提升8%，每个武将独立判断。","season":17},{"name":"诛凶殄逆","type":"主动","quality":"橙","rate":65,"desc":"对敌军统率最低两人施加1层凶逆：受到伤害提升3%（受武力影响），可叠加5层，并对其造成150%兵刃伤害，若目标存在5层凶逆效果，额外使目标产生逃兵（受武力和目标已损兵力影响，最高1000）。成功发动后，有50%概率（受武力影响）额外再释放一次诛凶殄逆（无法再次发动）","season":13},{"name":"驱兽御象","type":"指挥","quality":"橙","rate":100,"desc":"自身尝试发动主动战法时，有50%概率（受最高属性影响）使敌军随机1-2人最高属性降低6%（受最高属性影响），同时夺取目标8%受到伤害降低效果，可叠加，持续至回合结束，并对其造成80%谋略伤害，每回合最多触发2次","season":13},{"name":"决堰倾涛","type":"指挥","quality":"橙","rate":100,"desc":"我军全体每次发动主动战法时,对敌军随机两人(优先未满层敌军)施加1层决堰:造成伤害降低2%(受智力影响),可叠加15层,持续到战斗结束。第3回合开始时，对敌军全体施加3回合摧锋:每持有1层决堰，受到伤害提升2%(受智力影响),且造成伤害后有8%概率(受决堰尽数影响)受到虚弱(持续到回合结束)","season":12},{"name":"慎思笃行","type":"指挥","quality":"橙","rate":100,"desc":"两名队友自带战法每次造成伤害后，获得1层笃行:受到伤害降低4%(受智力影响),造成奇谋和会心伤害提升15%,可叠加5层。回合结束时,我军持有笃行的武将对敌军随机单体造成20%伤害(伤害类型由武力和智力最高决定),每持有1层笃行，该次伤害系数提升20%.会心和奇谋几率提升10%.然后清除全部笃行层数","season":12},{"name":"雄护南疆","type":"指挥","quality":"橙","rate":100,"desc":"我军全体受到兵刃伤害降低8%(受统率影响，我军为夷族时效果额外提升50%);敌军全体受自带战法施加的属性降低状态后，有35%概率(受统率影响)使我军武力最高单体对目标造成90%兵刃伤害(若我方为夷族时，额外受目标与自身兵力差影响","season":11},{"name":"南疆烈刃","type":"被动","quality":"橙","rate":100,"desc":"自身造成兵刃伤害时，若目标存在属性降低状态，有40%概率触发会心并使伤害的25%(受武力影响)为我军兵力最低单体恢复兵力。每回合行动时，夺取敌军随机两人20点(受武力影响)武力、统率，持续到回合结束，并敌军全体造成90%兵刃伤害(受目标与自身兵力差影响)","season":11},{"name":"子午奇谋","type":"指挥","quality":"橙","rate":100,"desc":"我军对敌军施加畏惧时，自身对目标造成60%兵刃伤害并有30%概率（受武力影响）施加1层流血，持续2回合。每次造成流血伤害后，获得1层狂骨：倒戈提升3%，可叠加15层。自身持有狂骨层数首次达到9/15层时，立即结算友军和敌军全体的流血伤害（不清除状态）。","season":10},{"name":"素衣约俭","type":"指挥","quality":"橙","rate":100,"desc":"战斗前4回合，我军每累计受到2000兵力伤害后，使我军兵力最低的2人获得素衣:受到伤害降低15%(受智力影响),持续到回合结束，可叠加4次;并有50%概率获得1层抵御","season":10},{"name":"权御九锡","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，夺取敌军随机两人10%受到伤害降低效果（受智力影响），并使我军先攻最低单体获得九锡：每回合行动时，夺取敌军随机两人10点智力（受智力影响），可叠加，持续至战斗结束","season":9},{"name":"誓死无退","type":"指挥","quality":"橙","rate":100,"desc":"我军每累积受到5000兵力的伤害后，我军盾兵有50%概率(受统率影响)使自身造成伤害提升4%，受到伤害降低4%，可养加5次，并对敌军随机两人造成100%兵刃伤害(受目标统率影响）","season":9},{"name":"旋略勇进","type":"追击","quality":"橙","rate":100,"desc":"普通攻击后，我军全体受到伤害降低5%（额外受目标连击率影响），持续2回合，可叠加4次，若目标已叠满4次，则额外使其造成伤害提升20%（额外受目标连击率影响），持续1回合；随后对敌军全体造成80%兵刃伤害","season":9},{"name":"星罗棋布","type":"指挥","quality":"橙","rate":100,"desc":"我军全体受到谋略伤害降低10%(受智力影响，对自身的效果提升30%)，战斗开始前施加星罗棋布，使阵型加成提升70%(受智力影响)，并根据阵型类型获得棋局增益","season":8},{"name":"直谏固政","type":"主动","quality":"橙","rate":55,"desc":"驱散我军随机两人2种负面状态，并恢复其兵力(治疗率:180%，受智力影响)。并使敌军全体造成伤害降低24%(受智力影响)持续2回合","season":8},{"name":"荼蘼心计","type":"指挥","quality":"橙","rate":100,"desc":"我军智力最高单体普通攻击后对目标造成70%谋略伤害(额外受心计层数影响),有20%概率(受智力影响)获得1层心计:谋略伤害提升3%，最多持有10层。每个回合智力最高单体行动后额外进行1次普通攻击(心计层数小于6层时无法发动追击战法","season":8},{"name":"兵动若神","type":"指挥","quality":"橙","rate":100,"desc":"自身受到伤害降低12%(受统率影响)。每个回合首次受到伤害后获得1个军令:我军全体统率提升25点，可叠加，最多持有10个。自身每提升60点统率额外获得1个军令。首次持有10层军令时对敌军全体造成260%兵刃伤害(额外受统率差影响)","season":7},{"name":"太平余响","type":"指挥","quality":"橙","rate":100,"desc":"我军全体成功发动主动战法后，自身有80%概率对敌军随机两人造成140%谋略伤害，每触发一次当前回合触发概率降低10%。如果敌军处于妖术状态，造成伤害的40%(受智力影响)为我军兵力最低单体恢复兵力","season":7},{"name":"围师必阙","type":"主动","quality":"橙","rate":70,"desc":"夺取敌军随机两人26点统率(受智力影响)平均给予自身和统率最高队友，持续2回合，然后造成180%谋略伤害(额外受统率差影响)","season":7},{"name":"巧策引锋","type":"被动","quality":"橙","rate":100,"desc":"自身普通攻击或发动追击战法后，有40%概率（受智力影响）对敌军随机两人造成100%谋略伤害，并使目标受到伤害提升4%（受智力影响），可叠加4次，持续到战斗结束","season":6},{"name":"僭号天子","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前4回合，我军全体统率提升80点（受统率影响），获得的统率每回合结束时降低15点，并在第4回合开始时，令统率最高的队友获得玉玺。玉玺：伤害提升15%（受统率影响），自身行动结束时，对敌军全体造成160%兵刃伤害（受玉玺拥有者统率影响）","season":6},{"name":"雄踞西凉","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，使我方两名队友追击战法伤害提升20%（受统率影响），且使其在每回合行动结束时有50%（受统率影响）概率额外造成一次普通攻击，每个武将独立判断","season":6},{"name":"乱世奸雄","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，使我军全体受到伤害降低14%(受智力影响），获得6%倒戈和攻心(受智力影响）。我军统率最高单体，每次受到伤害后，有30%概率恢复自身兵力(治疗率40%，受智力和统率影响）","season":1},{"name":"裸衣血战","type":"被动","quality":"橙","rate":100,"desc":"战斗开始时，自身先攻和武力提升20点，连击率提升100%，统率降低15点","season":1},{"name":"古之恶来","type":"被动","quality":"橙","rate":100,"desc":"自身反击率提升60%，自身受到伤害后提升自身20%反击伤害和20点统率，持续2回合，可叠加5次","season":1},{"name":"算无遗策","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，提升自身及智力最高友军6%主动战法发动率。自身成功发动主动战法后，有70%概率额外再发动一次(准备战法不需要再次准备）","season":1},{"name":"持军毅重","type":"被动","quality":"橙","rate":100,"desc":"自身统率提升30点，每回合首次受到伤害后使敌军随机两人受到伤害提升8%(受统率影响），并有60%概率使攻击者缴械，持续2回合","season":1},{"name":"建计举人","type":"指挥","quality":"橙","rate":100,"desc":"我军全体奇谋和看破提升15%(受智力影响）。自身造成的恢复效果有35%概率(受奇谋影响)触发双倍恢复效果","season":1},{"name":"大破街亭","type":"主动","quality":"橙","rate":60,"desc":"提升自身5%破甲，持续到战斗结束，可叠加4次。然后对敌军随机两人造成220%兵刃伤害，并有65%概率施加缴械，持续1回合，若目标已持有缴械状态，则该次伤害提升30%","season":1},{"name":"屯田令","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，敌我全体造成伤害降低35%。每个回合开始时，我军全体受到恢复效果提升10%，可叠加，然后恢复我军全体兵力(治疗率100%，受智力影响）","season":1},{"name":"长驱直入","type":"主动","quality":"橙","rate":60,"desc":"对敌军随机单体造成350%兵刃伤害，并施加技穷，持续1回合，若目标已持有技穷状态或是敌军兵力最低单体，则该次伤害值提升30%","season":1},{"name":"神速奔袭","type":"被动","quality":"橙","rate":100,"desc":"每个回合行动时自身武力值提升，提升值为先攻值的40%，持续1回合。若自身在先攻判定时处于首位，则获得1回合神速效果：造成伤害和会心几率提升25%","season":1},{"name":"勇冠贲育","type":"主动","quality":"橙","rate":60,"desc":"对敌军随机单体造成360%谋略伤害，若目标为前排则额外使目标产生逃兵(受智力影响）","season":1},{"name":"刚烈","type":"被动","quality":"橙","rate":100,"desc":"自身受到伤害后，有40%的概率对伤害来源造成80%兵刃伤害(额外受统率影响），并使其造成伤害降低30%，持续2回","season":1},{"name":"固镇襄樊","type":"指挥","quality":"橙","rate":100,"desc":"奇数回合自身受到来自后排的伤害降低30%（受统率影响），来自前排的伤害降低15%(受统率影响）。偶数回合开始时有75%概率对敌军随机两人施加技穷，持续1回合，每个目标的概率独立判定","season":1},{"name":"流风回雪","type":"指挥","quality":"橙","rate":100,"desc":"每个回合开始时，恢复自身兵力(治疗率为140%，受智力影响），并使随机一名队友(优先选择后排)获得1回合洛神：恢复自身兵力(治疗率为140%，受智力影响），造成伤害提升25%，获得洛神后的首次非普通攻击伤害必定触发会心和奇谋","season":1},{"name":"携民渡江","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，提升我军全体18点统率(受智力影响），每回合结束时，恢复我军全体兵力(治疗率100%，受智力影响），然后驱散我军兵力最低单体1种负面状态并对其额外进行1次恢复(治疗率90%，受智力影响）","season":1},{"name":"威震华夏","type":"主动","quality":"橙","rate":45,"desc":"提升自身8%主动战法发动率，每有1个带有畏惧状态的敌军额外提升3%，持续2回合。然后对敌军全体造成160%兵刃伤害，若目标持有控制状态，则使目标产生逃兵(受武力影响）","season":1},{"name":"万人之敌","type":"主动","quality":"橙","rate":55,"desc":"对敌军全体造成140%兵刃伤害，并对持有畏惧状态的敌人 30%概率造成震慑，持续1回合。未持有畏惧的敌人施加畏惧，持续2回合","season":1},{"name":"草船借箭","type":"指挥","quality":"橙","rate":100,"desc":"自身攻心提升24%，自身造成或受到伤害时，有50%概率对敌军随机单体造成80%谋略伤害，每回合可触发5次","season":1},{"name":"释权御下","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，放权给随机友军（优先前排）：将自身40%兵力（受统率影响）给予放权目标，自身受到伤害时，有40%概率（受统率影响）由放权目标承担伤害；每回合开始时，给予放权目标1-2层旨意（受给予兵力影响），回合结束时，放权目标每持有1层旨意，对随机敌军单体造成100%伤害（伤害类型由武力和智力最高决定）；自身受到逃兵伤害和传递伤害降低30%（受统率影响）。","season":16},{"name":"托孤赴义","type":"主动","quality":"橙","rate":75,"desc":"令我军武力最高单体连击率提升50%，持续2回合；并有50%概率（受智力影响）获得以下增益效果：追击战法伤害提升10%、倒戈提升10%、追击战法发动率提升10%。每个效果可叠加4次，且持续到战斗结束，获得概率独立判断。","season":16},{"name":"乐不思蜀","type":"主动","quality":"橙","rate":60,"desc":"使自身和随机友军单体规避率提升10%（受统率影响），持续1回合；并有30%概率（受目标与自身兵力差影响）对敌军随机单体（优先选择后排目标）施加虚弱，持续1回合。","season":16},{"name":"暗渡阴平","type":"被动","quality":"橙","rate":100,"desc":"奇数回合结束时，自身受到10%当前兵力的逃兵伤害并使自身和友军兵力最低单体获得自身当前兵力10%的伏兵，持续1回合。","season":16},{"name":"折节学问","type":"主动","quality":"橙","rate":60,"desc":"对敌军随机单体造成220%谋略和兵刃伤害。若目标武力大于智力，则造成缴械，反之造成技穷，持续1回合","season":1},{"name":"定军扬威","type":"追击","quality":"橙","rate":55,"desc":"普通攻击后，使攻击目标先攻和武力降低12-24(受武力影响），持续2回合。然后对持有负面状态的敌军目标造成180%兵刃伤害","season":1},{"name":"木牛流马","type":"指挥","quality":"橙","rate":100,"desc":"奇数回合开始时提升我军全体25%造成伤害(受智力影响），持续至回合结束。偶数回合开始时恢复我军全体兵力(治疗率220%，受智力影响)","season":1},{"name":"七进七出","type":"被动","quality":"橙","rate":100,"desc":"提升自身35%规避率，成功规避后触发龙胆：立刻对敌军随机两人造成90%兵刃伤害，当前回合下一次龙胆的伤害系数降低10%。龙胆每个回合可触发7次","season":1},{"name":"纵马横枪","type":"被动","quality":"橙","rate":100,"desc":"提升自身45%会心几率，造成会心伤害后对目标发动追伤：造成1次60%无视统率的兵刃伤害(无法触发会心)。若目标持有负面状态追伤伤害提升20%，追伤每个回合可触发5次","season":1},{"name":"虎踞江东","type":"指挥","quality":"橙","rate":100,"desc":"自身每学习一个主动战法，我军全体提升7%，受到兵刃伤害降低5%，主动战法发动率自身每学习一个非主动战法，我军全体提升28%连击率，到谋略伤害降低5%(对自身的提升效果受最高属性影响）","season":1},{"name":"制霸江东","type":"主动","quality":"橙","rate":65,"desc":"对敌军随机两人造成250%兵刃伤害，并恢复自身和已方随机单体兵力(治疗率65%，受武力影响）","season":1},{"name":"弓腰姬","type":"追击","quality":"橙","rate":65,"desc":"普通攻击后，对敌军随机单体造成320%兵刃伤害，每有1名异性敌人，该次伤害系数提升30%，75%概率优先选择后排目标","season":1},{"name":"天香","type":"主动","quality":"橙","rate":35,"desc":"对敌军随机两人施加虚弱，持续1回合。恢复我军随机两人兵力(治疗率为250%，受智方影响）","season":1},{"name":"国色","type":"指挥","quality":"橙","rate":100,"desc":"每个回合开始时，敌军随机两人受到伤害提升20%，恢复我军随机两人兵力(治疗率180%，受智力影响）","season":1},{"name":"划湘分荆","type":"主动","quality":"橙","rate":45,"desc":"对敌我全体随机4个目标施加缴械，持续1回合。若选中我方目标，则使目标受到伤害降低20%(受智力影响），持续1回合若选中敌方目标，则使目标受到伤害提升20%(受智力影响），持续1回合","season":1},{"name":"锦帆渠魁","type":"被动","quality":"橙","rate":100,"desc":"普通攻击伤害提升140%，普通攻击前提升自身10点武力，持续2回合，可叠加4次","season":1},{"name":"临机制胜","type":"指挥","quality":"橙","rate":100,"desc":"战斗中，敌我全体被施加异常状态时，有70%概率触发制胜：立刻对敌军随机两人造成60%谋略伤害。每回合制胜最多触发4次。累积触发4次制胜后，恢复我军全体兵力(治疗率40%，受智力影响）","season":1},{"name":"兴王定霸","type":"指挥","quality":"橙","rate":100,"desc":"我军全体造成兵刃伤害后有60%概率恢复兵力(治疗率40%，受智力和统率影响)，造成谋略伤害后有60%概率使受到伤害降低14%，持续2回合，可叠加2次","season":1},{"name":"白衣渡江","type":"主动","quality":"橙","rate":70,"desc":"对敌军随机两人造成160%谋略伤害，并施加断粮，持续2回合，若目标已处于断粮状态则额外对目标造成80%谋略伤害","season":1},{"name":"弦无虛发","type":"被动","quality":"橙","rate":100,"desc":"每个回合开始时，有90%概率获得1层蓄力：成功普通攻击后可消耗所有蓄力层数进行额外的普通攻击(无视缴械状态,普通攻击次数等于蓄力层数）。自身普通攻击前，若处于缴械或无法普通攻击状态，则有95%概率获得1层蓄力","season":1},{"name":"苦肉计","type":"主动","quality":"橙","rate":50,"desc":"自身受到伤害降低30%（受统率影响），持续2回合。令智力最高友军对自身造成60%兵刃伤害，对敌军随机两人造成220%谋略伤害，并施加火攻，持续2回合","season":1},{"name":"武烈破虏","type":"主动","quality":"橙","rate":55,"desc":"降低敌军随机单体40点统率(受武力或统率最高值影响），持续2回合，并造成250%兵刃伤害，若目标统率低于自身则额外施加震慑，持续1回合，高于自身则使降低统率效果提升50%","season":1},{"name":"骁勇无前","type":"主动","quality":"橙","rate":40,"desc":"与敌军全体相互进行1次普攻(互相普攻过程中自身免疫缴械状态）。若自身武力值高于目标，则额外造成100%兵刃伤害","season":1},{"name":"悲愤诗","type":"主动","quality":"橙","rate":65,"desc":"恢复我军全体兵力(治疗率120%，受智力影响），并施加1层抵御。若目标为前排，则额外恢复兵力(治疗率50%，受智力影响）","season":1},{"name":"合聚群雄","type":"指挥","quality":"橙","rate":100,"desc":"每个回合行动时使我军武力/智力/先攻最高单体分别对敌军武力/智力/先攻最低单体造成75%兵刃和谋略伤害","season":1},{"name":"鸩饮毒弑","type":"主动","quality":"橙","rate":55,"desc":"对敌军随机两人施加1层鸩毒状态，持续2回合，并使两名队友获得2回合鸩弑：对持有鸩毒状态的目标造成兵刃或谋略伤害后，有50%概率增加目标1层鸩毒状态","season":1},{"name":"黄天当立","type":"主动","quality":"橙","rate":60,"desc":"准备1回合，对敌军全体造成300%谋略伤害，目标每多一种负面状态，谋略伤害系数提升30%，可提升3次，并使自身获得黄天：发动准备战法时，有50%概率跳过1回合准备，持续4回合","season":1},{"name":"耀武扬威","type":"主动","quality":"橙","rate":100,"desc":"技穷自身2回合 ，对敌军随机单体造成250%兵刃伤害和1次普通攻击(无视缴械状态）","season":1},{"name":"膂力过人","type":"追击","quality":"橙","rate":100,"desc":"普通攻击后，对当前攻击目标造成150%兵刃伤害，若目标武力低于自身额外造成70%兵刃伤害","season":1},{"name":"交锋震威","type":"追击","quality":"橙","rate":55,"desc":"普通攻击后，获得必中状态，持续2回合，然后对敌军兵力最低单体造成280%兵刃伤害","season":1},{"name":"麻沸散","type":"指挥","quality":"橙","rate":100,"desc":"回合结束时，使我军兵力最低单体受到伤害降低16%(受智力影响），对其施加清醒，持续1回合。并恢复其兵力(治疗率240%，受智力影响）","season":1},{"name":"闭月","type":"被动","quality":"橙","rate":100,"desc":"自身受到来自异性的伤害降低25%(受最高属性影响）。每个回合结束时，令友军武力最高单体兵刃伤害提升15%，并对本回合内伤害过貂蝉的目标造成1次45%无视统率的兵刃伤害（无法触发会心）","season":1},{"name":"陷阵蹈难","type":"被动","quality":"橙","rate":100,"desc":"战斗第3,5回合，降低敌军全体30点统率和智力(受武力影响），持续2回合，随后造成340%兵刃伤害","season":1},{"name":"权倾朝野","type":"指挥","quality":"橙","rate":100,"desc":"每个回合行动时夺取敌我全体20点统率，并对敌军全体造成60%兵刃和谋略伤害(额外受统率影响），夺取的统率值在回合结束时返还，夺取效果每个回合下降10%","season":1},{"name":"顾盼生姿","type":"被动","quality":"橙","rate":100,"desc":"战斗开始时，我军全体获得顾盼：受到的伤害、追击战法伤害、主动战法伤害降低16%。邹氏受到兵刃伤害后有60%概率使我军全体顾盼效果降低2%，最多降低8次。第4回合起，每回合恢复我军随机两人兵力(治疗率140%，受智力影响）","season":1},{"name":"龙吟四海","type":"被动","quality":"橙","rate":100,"desc":"自身造成兵刃伤害后有75%概率触发龙吟：对目标施加畏惧，持续2回合，若目标已处于畏惧状态，则改对其造成100%兵刃伤害。每回合可触发4次龙吟","season":1},{"name":"忠烈勇武","type":"被动","quality":"橙","rate":100,"desc":"每个回合行动时恢复自身兵力(治疗率200%，受智力和统率影响），有40%概率对敌军随机两人施加嘲讽和畏惧状态，持续2回合","season":1},{"name":"百里疑城","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前4回合，我军全体受到伤害前有25%概率（受统率影响）获得1层抵御，第4回合开始时，我军全体统率提升40点，持续到战斗结束；并对敌军全体施加洪水状态，持续2回合","season":1},{"name":"妖武","type":"主动","quality":"橙","rate":65,"desc":"自身倒戈和规避率提升25%，持续2回合，然后对敌军随机两人造成220%兵刃伤害，并施加妖术，持续2回合","season":1},{"name":"妖风大作","type":"主动","quality":"橙","rate":60,"desc":"对敌军随机两人造成280%谋略伤害，并施加妖术和风暴状态，持续2回合，若目标已持有妖术状态，则该次伤害提升35%","season":1},{"name":"诡道玄机","type":"指挥","quality":"橙","rate":100,"desc":"每个回合开始时有90%概率对敌军随机单体和一名队友施加混乱,持续2回合，若敌军目标已持有混乱状态，则额外造成300%谋略伤害，若友军目标已持有混乱状态，则额外恢复其和自身兵力(治疗率110%，受智力影响）我军全体对自身和友军造成的伤害降低60%","season":2},{"name":"红妆缭乱","type":"追击","quality":"橙","rate":70,"desc":"普通攻击后，对攻击目标施加畏惧，持续2回合，然后造成220%兵刃伤害，有80%概率额外造成220%兵刃伤害","season":2},{"name":"睹事知机","type":"主动","quality":"橙","rate":100,"desc":"对敌军全体施加1层睹事：受到非普通攻击伤害后消耗1层睹事，为攻击者恢复兵力（治疗率80%，受智力影响），并额外受到来自法正的120%谋略伤害（睹事的伤害无法触发睹事）","season":2},{"name":"火烧连营","type":"主动","quality":"橙","rate":60,"desc":"对敌军随机单体施加火攻，持续2回合，然后对已持有火攻状态的敌军目标施加1层焚烧状态，持续2回合，同时造成220%谋略伤害，并有40%概率(受智力影响)额外施加1层焚烧状态","season":2},{"name":"风袭逍遥","type":"被动","quality":"橙","rate":100,"desc":"破甲提升20%。每个回合开始时有60%概率(受已损失兵力影响）获得1回合清醒。若自身为前排，造成伤害后对敌军随机单体造成50%的传递伤害，优先选择后排目标","season":2},{"name":"智令从计","type":"指挥","quality":"橙","rate":100,"desc":"每个回合开始时，使我军武力最高单体获得1回合从计：受到谋略伤害降低15%(受智力影响)，发动追击战法后对敌军随机单体造成140%谋略伤害(受目标武力影响）","season":2},{"name":"荐计阻敌","type":"主动","quality":"橙","rate":60,"desc":"使我军统率最高单体获得1层抵御，武力，智力，先攻提升40点(受最高属性影响），使敌军统率最低单体武力，智力，先攻降低40点(受最高属性影响），持续2回合","season":2},{"name":"鹰视狼顾","type":"主动","quality":"橙","rate":100,"desc":"进行布局，获得随机1种布局状态（优先获得不同的状态），持续到战斗结束，50%概率（受智力影响）再布局1次。并对敌军随机两人造成50%谋略伤害，每多持有1种布局可提供的状态，谋略伤害系数提升20%，可提升8次","season":3},{"name":"连环计","type":"指挥","quality":"橙","rate":100,"desc":"自身看破提升20%（受智力影响）。奇数回合对敌军全体施加1回合连环：受到伤害后，两名队友会受到25%（受智力影响）的传递伤害","season":3},{"name":"每战先登","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，自身及随机一名队友（优先同排）获得先登：先攻提升30点，造成伤害提升14%（受先攻影响），受到伤害降低14%（受先攻影响）。战斗前2回合，若自身为前排先登效果提升30%","season":3},{"name":"皇思淑仁","type":"指挥","quality":"橙","rate":100,"desc":"每个回合开始有60%概率（受智力影响）提升我军随机两人18%规避率（受智力影响），持续2回合。每个回合结束时恢复我军随机两人兵力（治疗率120%）","season":3},{"name":"不屈意志","type":"被动","quality":"橙","rate":100,"desc":"当队友即将受到高于当前兵力10%的伤害时，有80%概率（受统率影响）为队友承担此伤害，每回合每名队友最多3次，承担的伤害降低50%（受统率影响）。自身即将阵亡且有队友存活时，有100%概率触发不屈：免疫1次致命伤害。每次触发不屈后，下次触发概率降低10%","season":3},{"name":"威震塞外","type":"追击","quality":"橙","rate":50,"desc":"普通攻击后，提升自身24%规避率（受先攻影响），持续2回合，然后对敌军随机两人造成140%兵刃和谋略伤害（额外受双方先攻差值影响）","season":3},{"name":"云行雨施","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，自身获得10层云身，受到伤害时令该次伤害降低20%（额外受智力和云身层数影响）。两名队友因几率未发动主动战法时，有50%概率（受智力影响）消耗1层云身令该次主动战法重新判定","season":4},{"name":"虎啸生威","type":"被动","quality":"橙","rate":100,"desc":"战斗中，每回合首次发动主动战法后有40%概率（受武力影响）对敌军随机两人造成260%兵刃伤害，并对其施加虚弱状态，持续1回合","season":4},{"name":"风急雨晦","type":"主动","quality":"橙","rate":55,"desc":"对敌军全体造成120%谋略伤害，并施加洪水状态，持续2回合。同时令自身及随机一名队友（优先同排）获得以下1-2个效果：恢复自身兵力（治疗率200%，受智力影响）；免疫技穷状态，持续2回合；主动战法发动率提升10%，持续2回合，每个武将独立判断","season":4},{"name":"天下骁锐","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始后，我军骑兵和枪兵普通攻击之后，使自身造成伤害提升5%（受最高属性影响），可叠加6次。第3回合起，使我军骑兵和枪兵行动时额外对敌军随机单体造成140%兵刃伤害","season":4},{"name":"九伐中原","type":"指挥","quality":"橙","rate":100,"desc":"每个回合结束时进行1-3次讨伐：对敌军随机两人造成40%兵刃和谋酪伤害。我军全体造成伤害后会使当前回合讨伐伤害系数提升5%，可提升9次。累积讨伐3次后使敌军兵力最低单体产生逃兵（受智力和武力影响）","season":5},{"name":"淑懿之德","type":"主动","quality":"橙","rate":55,"desc":"使两名队友获得2回合安抚：谋略伤害提升11.1%（受智力影响），每个回合行动前恢复兵力（治疗率166.6%，受智力影响）","season":5},{"name":"十二奇策","type":"主动","quality":"橙","rate":60,"desc":"对敌军随机两人造成220%谋略伤害，并施加随机1种异常状态（优先施加未持有的状态），持续2回合","season":5},{"name":"恩威并行","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，自带战法造成治疗后（攻心和倒戈无效），令目标受到伤害降低3%（受智力和统率影响），可叠加6次，持续到战斗结束；第4回合起，每回合行动时，对敌军随机两人造成50%谋略伤害（额外受全队累积治疗量影响）","season":13},{"name":"未雨绸缪","type":"主动","quality":"橙","rate":60,"desc":"获得1层抵御，且奇谋几率和奇谋伤害提升8%（受智力影响，自身每存在1种功能性增益状态，额外提升2%，最多可提升8次），持续2回合，然后对敌军随机两人造成140%谋略伤害","season":13},{"name":"诱敌深入","type":"主动","quality":"橙","rate":70,"desc":"嘲讽全体敌军,持续1回合,并获得5%(受先攻影响)当前兵力的伏兵。伏兵:功能性增益状态,数量上限1500,回合结束时消失，受到伤害时，消耗伏兵抵挡其中50%的伤害,并使伤害来源产生等额逃兵","season":12},{"name":"风助火势","type":"主动","quality":"橙","rate":70,"desc":"对敌军全体施加风暴和火攻,持续1回合,若目标已持有风暴状态,则额外使其武力降低20点(受武力影响),持续1回合;若目标已持有火攻状态,则额外使其智力降低20点(受智力影响),持续1回合","season":12},{"name":"瞋目横矛","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时,使我军随机单体(优先前排)获得横矛:造成伤害后,有50%概率(受横矛持有者武力影响)对目标施加畏惧(每回合每名敌军最多触发1次)持续1回合,若目标已持有畏惧,则兵刃伤害提升2%(受横持有者武力影响),可叠加","season":12},{"name":"掠阵破军","type":"被动","quality":"橙","rate":100,"desc":"提升自身15%破甲(受规避率影响),每回合结束时，对敌军全体造成50%的伤害(伤害类型由武力和智力最高决定，本回合内自身每成功规避一次，额外提升10%系数，最高可提升50%","season":11},{"name":"及锋而试","type":"主动","quality":"橙","rate":60,"desc":"提升自身20%兵刃伤害，持续2回合，然后对敌军随机两人造成160%兵刃伤害，目标存在属性降低状态，该次伤害系数额外提升30%","season":11},{"name":"调和阴阳","type":"指挥","quality":"橙","rate":100,"desc":"自身与随机友方单体受到兵刃或谋略伤害前，有35%概率令得目标造成的该类伤害降低3%,持续2回合，可叠加10次，同时恢复其兵力(治疗率25%，受智力影响)，每回合最多触发3次。我军每存在一名女性武将该次治疗率额外提升10%","season":11},{"name":"蹈锋饮血","type":"被动","quality":"橙","rate":100,"desc":"受到伤害后,有55%概率提升自身5点武力(受武力影响)，可叠加15次，持续到战斗结束，并对伤害来源施加畏惧，持续2回合，若目标已持有畏惧效果，则额外使其受到伤害提升8%，可加2次，持续2回合。每回合最多触发4次","season":10},{"name":"践墨随敌","type":"被动","quality":"橙","rate":100,"desc":"战斗前3回合，自身受到伤害后，60%概率降低伤害来源50点武力(受智力影响),50点智力(受统率影响),可叠加3次，持续到回合结束","season":10},{"name":"机变无穷","type":"被动","quality":"橙","rate":100,"desc":"自带战法造成伤害后，有60%概率(受智力影响)提升10%谋略伤害，可叠加，持续到回合结束，并对随机敌军造成60%谋略伤害。每回合最多触发4次","season":10},{"name":"潜龙在渊","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，自身无法进行普通攻击。第4、6、8回合结束时，分别对敌军全体造成340%、380%、420%的伤害（伤害类型由武力和智力最高决定）","season":9},{"name":"御敌临前","type":"主动","quality":"橙","rate":75,"desc":"使自身和一名随机队友受到伤害降低20%(受先攻影响)，持续1回合，若自身为前排，额外恢复自身兵力(治疗率120%，受智力和先攻影响","season":9},{"name":"虎步连环","type":"追击","quality":"橙","rate":50,"desc":"普通攻击后，对敌军随机两人造成110%兵刃伤害并有60%概率使目标随机获得1种控制状态，持续1回合，每个目标独立判定","season":9},{"name":"神略制变","type":"主动","quality":"橙","rate":100,"desc":"恢复我军随机两人兵力（治疗率90%，受智力影响），累计发动4次后，每次发动额外对敌军随机两人造成160%谋略伤害","season":8},{"name":"惩前毖后","type":"指挥","quality":"橙","rate":100,"desc":"每个回合开始时,对敌军随机两人造成90%谋略伤害(额外受全队累积治疗量影响)。每个回合结束时，恢复我军前排兵力(治疗率50%，受智力影响","season":8},{"name":"万军辟易","type":"追击","quality":"橙","rate":35,"desc":"普通攻击后，对敌军全体造成140%兵刃伤害，偶数回合发动时额外对敌军兵力最低单体造成100%兵刃伤害，若上个回合没有发动，该次战法伤害提升50%","season":8},{"name":"谋而后动","type":"追击","quality":"橙","rate":75,"desc":"普通攻击后，对敌军全体造成40%谋略伤害，有50%概率(受智力影响)额外再发动一次谋而后动(无法再次发动)，谋而后动的伤害系数每回合提升12%","season":7},{"name":"黄天惑心","type":"主动","quality":"橙","rate":55,"desc":"对敌方全体造成140%的谋略伤害，并施加妖术，持续2回合，若目标已持有妖术状态则额外使其造成伤害降低16%，持续1回合","season":7},{"name":"断戈夺锋","type":"主动","quality":"橙","rate":50,"desc":"对敌军随机两人造成220%兵刃伤害，并有75%概率施加缴械，持续1回合","season":7},{"name":"空城计","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，敌我全体主动战法发动率降低14%（受智力影响）第4回合开始时，我军智力最高单体造成谋略伤害提升16%（受智力影响），我军智力最低单体受到谋略伤害降低16%（受智力影响）","season":6},{"name":"步步为营","type":"指挥","quality":"橙","rate":100,"desc":"每回合开始时，有60%概率使自身及随机友军单体受到的伤害降低24%（受统率影响），持续1回合，每回合触发概率提升10%，每个武将独立判断","season":6},{"name":"智破千军","type":"追击","quality":"橙","rate":50,"desc":"普通攻击后，对敌军随机两人造成180%谋略伤害，并有35%（受智力影响）令该次伤害额外提升20%，每个目标独立判定","season":6},{"name":"挫锐折锋","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，敌军武力最高单体造成兵刃伤害降低25%（受统率影响），敌军智力最高单体造成谋略伤害降低25%（受统率影响）","season":5},{"name":"运智铺谋","type":"被动","quality":"橙","rate":100,"desc":"普通攻击后，谋略伤害提升7%，可叠加5次。造成谋略伤害后，有50%概率对敌军随机单体造成1次普通攻击，每个回合最多触发1次","season":5},{"name":"十面埋伏","type":"主动","quality":"橙","rate":45,"desc":"对敌军全体造成150%兵刃伤害，并有75%概率施加断粮，持续1回合","season":5},{"name":"折冲御侮","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前3回合，我军随机两人受到伤害降低24%（受智力影响），并在第4回合开始时为我军全体恢复兵力（治疗率360%，受智力影响）","season":4},{"name":"洗筋伐髓","type":"被动","quality":"橙","rate":100,"desc":"回合开始时，使自身造成伤害提升10%，可叠加3次，持续到战斗结束。\n回合行动时，有55%概率使自身获得以下效果：恢复自身兵力（治疗率200%，受最高属性影响）：受到伤害降低20%，持续1回合，每个效果独立判断","season":4},{"name":"经天纬地","type":"主动","quality":"橙","rate":45,"desc":"准备1回合，对敌军全体造成260%谋略伤害，并有80%概率使目标随机获得1种控制状态，持续2回合","season":4},{"name":"文韬武略","type":"追击","quality":"橙","rate":50,"desc":"普通攻击后，对敌军智力最低单体造成160%谋略伤害，对敌军统率最低单体造成160%兵刃伤害","season":4},{"name":"缮甲厉兵","type":"被动","quality":"橙","rate":100,"desc":"自身反击率提升50%%，成功普通攻击后，使自身受到兵刃伤害降低5%，持续2回合，可叠加4次","season":3},{"name":"同舟共济","type":"指挥","quality":"橙","rate":100,"desc":"每个回合行动时恢复自身和随机一名队友兵力（治疗率90%，受智力和统率影响）","season":3},{"name":"金城汤池","type":"指挥","quality":"橙","rate":100,"desc":"回合开始时我军全体有80%概率获得1层抵御，个回合概率降低12％","season":3},{"name":"明其虚实","type":"主动","quality":"橙","rate":45,"desc":"夺取敌军随机两人20点智力，统率（受智力影响），持续2回合，并造成140%谋略伤害","season":3},{"name":"烈火张天","type":"主动","quality":"橙","rate":50,"desc":"对敌军全体施加火攻，持续2回合，并造成90%谋略和兵刃伤害","season":3},{"name":"冲锐巧变","type":"主动","quality":"橙","rate":40,"desc":"对敌军随机单体造成360%兵刃伤害，并使自身下一次释放的准备战法跳过一定回合准备。","season":3},{"name":"摧坚克难","type":"被动","quality":"橙","rate":100,"desc":"提升自身20%会心几率，每个回合行动结束时对敌军随机两人造成110%兵刃伤害","season":2},{"name":"胜敌益强","type":"被动","quality":"橙","rate":100,"desc":"造成兵刃伤害后提升自身16点武力，可叠加8次，造成谋略伤害后提升自身16点智力，可叠加8次","season":2},{"name":"知人善任","type":"主动","quality":"橙","rate":75,"desc":"使我军智力最高单体受到伤害降低25%（受智力影响），持续2回合，并获得1层抵御","season":2},{"name":"三军夺气","type":"追击","quality":"橙","rate":60,"desc":"普通攻击后，使攻击目标武力、智力、统率降低30点，持续3回合，最多可叠加5次","season":2},{"name":"乘间投隙","type":"追击","quality":"橙","rate":60,"desc":"普通攻击后，对敌军随机单体施加混乱，持续1回合，并造成120%谋略伤害，若目标已处于混乱状悉，则对其友军随机单体造成100%谋略伤害","season":2},{"name":"韬光养晦","type":"被动","quality":"橙","rate":100,"desc":"自带主动战法发动率提升6%（受智力影响），每个回合开始时使自身造成谋略伤害提升8%，可叠加，持续到战斗结束","season":2},{"name":"奇正相生","type":"指挥","quality":"橙","rate":100,"desc":"第2回合起，回合开始时，有65%概率恢复我军随机两人兵力(治疗率为150%，受智力影响），回合结束时，有65%概率对敌军随机两人造成150%谋略伤害","season":2},{"name":"固若金汤","type":"指挥","quality":"橙","rate":100,"desc":"自身统率提升15%，第2回合起，每个回合开始时有60%概率(受统率影响）嘲讽敌军随机两人，持续2回合","season":2},{"name":"任人唯贤","type":"主动","quality":"紫","rate":60,"desc":"提升我军随机两人15%造成伤害，25点统率，持续2回合","season":2},{"name":"穷追不舍","type":"被动","quality":"紫","rate":100,"desc":"每个回合行动时有60%概率对持有异常状态的敌军造成120%兵刃伤害，每个目标独立判定","season":2},{"name":"清风驱疾","type":"主动","quality":"橙","rate":60,"desc":"驱散我军随机两人1种负面状态，并恢复其兵力(治疗率180%，受智力影响）","season":1},{"name":"文武双全","type":"主动","quality":"橙","rate":65,"desc":"对敌军武力最高单体造成220%谋略伤害，对敌军智力最高单体造成220%兵刃伤害","season":1},{"name":"万夫莫当","type":"被动","quality":"橙","rate":100,"desc":"普通攻击后，有60%概率对攻击目标的两名队友造成该次普通攻击100%的传递伤害，若自身武力高于目标，则额外造成30%兵刃伤害","season":1},{"name":"伏兵四起","type":"主动","quality":"橙","rate":50,"desc":"对敌军随机单体造成100%至140%兵刃伤害，施放4次，且发动期间附带25%会心几率。","season":1},{"name":"断敌粮道","type":"指挥","quality":"橙","rate":100,"desc":"回合开始时，对敌军单体施加断粮，持续2回合。回合结束时，对持有断粮状态的敌军造成110%谋略伤害","season":1},{"name":"料事如神","type":"主动","quality":"橙","rate":45,"desc":"对敌军随机两人造成180%谋略伤害，并有50%概率施加技穷，持续1回合","season":1},{"name":"洞若观火","type":"主动","quality":"橙","rate":50,"desc":"恢复我军随机单体兵力(治疗率260%，受智力影响），并使其获得清醒，持续2回合","season":1},{"name":"破阵驰围","type":"主动","quality":"橙","rate":60,"desc":"准备1回合，使敌军随机单体受到伤害提升30%，持续2回合。然后对其造成440%兵刃伤害。若该战法首回合发动则无需准备。","season":1},{"name":"运筹帷幄","type":"主动","quality":"橙","rate":45,"desc":"降低敌军随机两人25武力，智力，统率，先攻(受智力影响），持续2回合","season":1},{"name":"铁骑横冲","type":"追击","quality":"橙","rate":40,"desc":"普通攻击后，提升自身20%会心几率，持续2回合，然后对当前目标造成400%兵刃伤害。无论是否发动，该伤害系数每回合降低25%","season":1},{"name":"横扫千军","type":"追击","quality":"橙","rate":45,"desc":"普通攻击后，对敌军全体造成120%兵刃伤害，成功释放后下一次横扫千军伤害系数提升12%，可叠加5次，持续到战斗结束","season":1},{"name":"舍生取义","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始前2回合，我军全体连击率提升30%，我军武力最高单体获得清醒，自身获得缴械，持续2回合。","season":1},{"name":"指点乾坤","type":"主动","quality":"橙","rate":50,"desc":"令我军武力最高单体对敌军全体造成80%兵刃伤害，令我军智力最高单体对敌军全体造成80%谋略伤害","season":1},{"name":"水淹七军","type":"主动","quality":"橙","rate":40,"desc":"准备1回合，对敌军全体施加洪水，持续2回合，并造成260%兵刃伤害，并施加技穷或缴械中的一种，持续1回合","season":1},{"name":"出其不意","type":"主动","quality":"橙","rate":55,"desc":"对敌军随机单体造成350%谋略伤害，若目标持有负面状态该次伤害值提升25%","season":1},{"name":"奇门遁甲","type":"主动","quality":"橙","rate":40,"desc":"准备1回合,对敌军全体造成250%谋略伤害，并有25%概率施加震慑，持续1回合，目标每多一种异常状态，谋略伤害系数提升25%，震慑概率提升8%，可提升5次","season":1},{"name":"五雷轰顶","type":"主动","quality":"橙","rate":50,"desc":"准备1回合 ，对敌军随机单体造成160%谋略伤害，施放5次，每次命中持有洪水状态的目标时，额外对其造成40%谋略伤害","season":1},{"name":"任人择势","type":"指挥","quality":"橙","rate":100,"desc":"第3回合开始时，两名队友的会心和奇谋几率提升80%，会心和奇谋伤害提升40%，每次触发会心或奇谋后，会心和奇谋几率降低10%，可叠加8次，持续到战斗结束","season":1},{"name":"坚如磐石","type":"主动","quality":"橙","rate":55,"desc":"嘲讽全体敌军，并使自身受到伤害降低30%，持续2回合","season":1},{"name":"无难之志","type":"主动","quality":"橙","rate":70,"desc":"提升两名队友45%连击率和20%倒戈，持续2回合","season":1},{"name":"斩将夺旗","type":"主动","quality":"橙","rate":55,"desc":"对统率最低的敌军单体造成220%兵刃伤害，并施加断粮，持续2回合，若目标已持有断粮状态，则额外造成80%兵刃伤害","season":1},{"name":"势如破竹","type":"主动","quality":"橙","rate":50,"desc":"提升自身20%会心几率，持续2回合 ，然后对敌军全体造成140%兵刃伤害","season":1},{"name":"上智为间","type":"主动","quality":"橙","rate":45,"desc":"使敌军随机单体混乱，持续1回合，并造成300%谋略伤害","season":1},{"name":"锐不可当","type":"被动","quality":"橙","rate":100,"desc":"提升自身16%破甲和35%造成伤害","season":1},{"name":"烈火焚营","type":"主动","quality":"橙","rate":45,"desc":"对敌军全体造成80%谋略伤害，并施加火攻状态，持续2回合。再进行3次焚营：对敌军随机单体造成80％谋略伤害。若目标处于风暴状态，焚营的伤害值提升30%","season":1},{"name":"风卷残云","type":"主动","quality":"橙","rate":60,"desc":"调整后：对敌军随机两人造成190%兵刃伤害，若目标处于风暴状态，则自身造成伤害提升15%，持续2回合，可叠加2次。若自身处于风暴状态，则自身规避率提升10%，持续2回合。","season":1},{"name":"威名显赫","type":"主动","quality":"橙","rate":50,"desc":"提升自身30%倒戈，持续2回合。然后对敌军随机两人造成220%兵刃伤害","season":1},{"name":"忘私相助","type":"被动","quality":"橙","rate":100,"desc":"自身受到伤害前，有50%概率恢复两名队友兵力(治疗率50%，受智力和统率影响）","season":1},{"name":"青囊急救","type":"主动","quality":"橙","rate":55,"desc":"驱散我军兵力最低单体3种负面状态，并恢复其兵力(治疗率260%，受智力影响）","season":1},{"name":"巧利天灾","type":"主动","quality":"橙","rate":50,"desc":"对除自身外的敌我全体目标造成140%谋略伤害若为敌军目标且处于火攻状态，则有35%概率施加混乱，持续1回合若为敌军目标且处于洪水状态，则有35%概率施加缴械，持续1回合若为敌军目标且处于风暴状态，则有35%概率施加技穷，持续1回合","season":1},{"name":"狂风大作","type":"指挥","quality":"橙","rate":100,"desc":"第2和第4回合开始时，敌我全体会陷入风暴状态，持续2回合。奇数回合开始时，有60%概率对敌军全体造成100%谋略伤害偶数回合开始时，有60%概率对敌军随机单体造成280%谋略伤害","season":1},{"name":"战八方","type":"主动","quality":"橙","rate":55,"desc":"对敌军全体造成130%兵刃伤害，并施加畏惧，持续2回合","season":1},{"name":"趁火打劫","type":"主动","quality":"橙","rate":50,"desc":"准备1回合 ，对敌军随机两人造成220%谋略和兵刃伤害,若目标处于火攻状态，则额外施加混乱状态，持续2回合","season":1},{"name":"披坚执锐","type":"指挥","quality":"橙","rate":100,"desc":"战斗开始时，使我军随机单体(优先前排)获得披坚：行动前恢复自身兵力(治疗率80%，受目标智力统率影响），受到兵刃伤害降低20%使我军武力最高单体获得执锐：普通攻击后，有50％概率对敌军随机单体造成1次100%兵刃伤害","season":1},{"name":"以静制动","type":"被动","quality":"橙","rate":100,"desc":"奇数回合，自身无法进行普通攻击，自身和随机队友受到兵刃伤害，普通攻击伤害，追击战法伤害减少20%（受统率影响）；偶数回合，自身无法发动主动战法，自身和随机队友受到谋略伤害，主动战法伤害减少20%（受统率影响）。","season":1},{"name":"攻其不备","type":"追击","quality":"橙","rate":40,"desc":"普通攻击后，对攻击目标造成280%兵刃伤害，并施加技穷，持续1回合。若目标已处于技穷状态则有50%概率施加震慑，持续1回合","season":1},{"name":"计袭粮仓","type":"追击","quality":"橙","rate":45,"desc":"普通攻击后，对攻击目标造成300%谋略伤害，并施加断粮，持续2回合，若目标已持有断粮状态则额外对其造成100%谋略伤害","season":1},{"name":"千里突袭","type":"追击","quality":"橙","rate":40,"desc":"普通攻击后，对先攻最低的敌军单体造成280%(额外受双方先攻差值影响）兵刃伤害，若目标为后排额外造成100%兵刃伤害","season":1},{"name":"辕门射戟","type":"追击","quality":"橙","rate":70,"desc":"普通攻击后，对敌军随机单体造成200%兵刃伤害。若自身为后排，则有75%概率提升自身10%主动战法发动率，持续2回合，可叠加3次","season":1},{"name":"轻装驰援","type":"追击","quality":"橙","rate":50,"desc":"普通攻击后，对我军随机两人施加1层抵御，并使其受到伤害降低20%，持续2回合","season":1},{"name":"破军袭敌","type":"主动","quality":"橙","rate":50,"desc":"准备1回合，对敌军全体造成300%兵刃伤害","season":1},{"name":"乘虚而入","type":"追击","quality":"橙","rate":40,"desc":"普通攻击后，对敌军随机单体造成280%兵刃伤害，若目标持有虚弱状态，则该次伤害值提升30%，若未持有虚弱状态，则有80%概率施加虚弱，持续1回合。","season":1},{"name":"兵贵神速","type":"追击","quality":"橙","rate":40,"desc":"普通攻击后，提升自身30点先攻，持续2回合，并对敌军随机两人造成180%兵刃伤害(额外受先攻影响）","season":1},{"name":"横征暴敛","type":"被动","quality":"橙","rate":100,"desc":"战斗中，施加负面效果后恢复自身兵力(治疗率40%，受智力和统率影响），并使自身受到伤害降低10%，持续2回合，可叠加4次","season":1},{"name":"勇冠三军","type":"被动","quality":"橙","rate":100,"desc":"自身倒戈提升30%，普通攻击之后，使自身造成兵刃伤害提升6%，可叠加6次，累积进行3次普通攻击之后，对敌军随机单体造成200%兵刃伤害","season":1},{"name":"百战不殆","type":"指挥","quality":"橙","rate":100,"desc":"我军统率/智力/武力最高单体受到伤害时，有60%概率对应提升7点统率/智力/武力，可叠加8次，持续到战斗结束，可对同一目标生效","season":1},{"name":"王佐之才","type":"被动","quality":"橙","rate":100,"desc":"自身奇谋提升20%(受智力影响），造成谋略伤害后有50%概率提升百身10点智力，持续2回合，可叠加4次","season":1},{"name":"蓄势待发","type":"指挥","quality":"橙","rate":100,"desc":"每回合开始时提升两名队友7%造成伤害，可叠加，持续到战斗结束","season":1},{"name":"临阵突袭","type":"追击","quality":"紫","rate":40,"desc":"普通攻击后，降低目标30点统率，持续2回合，然后对其造成250%兵刃伤害","season":1},{"name":"疾行侧击","type":"主动","quality":"紫","rate":60,"desc":"对敌军随机单体造成150%兵刃伤害，并施加畏惧，持续2回合，施放2次","season":1},{"name":"决水破敌","type":"主动","quality":"紫","rate":60,"desc":"对敌军随机两人造成100%谋略伤害，若目标处于洪水状态。则额外造成60%谋略伤害，否则施加洪水，持续2回合","season":1},{"name":"束手无策","type":"主动","quality":"紫","rate":45,"desc":"对敌军随机单体造成200%谋略伤害，并施加技穷，持续1回合","season":1},{"name":"坚壁清野","type":"主动","quality":"紫","rate":50,"desc":"嘲讽敌军全体，并提升自身36点统率，持续2回合","season":1},{"name":"计逐穷寇","type":"被动","quality":"紫","rate":100,"desc":"造成谋略伤害后，有60%概率对敌军随机单体造成1次普通攻击，每回合最多触发1次","season":1},{"name":"避其锐气","type":"指挥","quality":"紫","rate":100,"desc":"战斗开始前4回合，自身及随机友军单体受到伤害减少26%","season":1},{"name":"铸甲销戈","type":"指挥","quality":"紫","rate":100,"desc":"战斗开始前3回合，我军全体在回合开始时有65%概率获得1层抵御","season":1},{"name":"乱敌方阵","type":"追击","quality":"紫","rate":35,"desc":"普通攻击后，对攻击目标造成220%兵刃伤害。并施加混乱，持续1回合","season":1},{"name":"咏歌尝酒","type":"主动","quality":"紫","rate":65,"desc":"恢复我军随机两人兵力(治疗率130%，受智力影响），并提升其16点统率，持续2回合","season":1},{"name":"克敌如风","type":"主动","quality":"紫","rate":50,"desc":"对敌军随机单体造成240%兵刃伤害(优先选择后排），并施加风暴,持续2回合。若目标已处于风暴状态则额外降低其25点先攻，持续2回合","season":1},{"name":"奇计迭出","type":"追击","quality":"紫","rate":40,"desc":"普通攻击后，对敌军随机单体造成250%谋略伤害，优先选择敌军后排","season":1},{"name":"来好息师","type":"被动","quality":"紫","rate":100,"desc":"每回合结束时，恢复我军前排全体兵力(治疗率90%，受智力影","season":1},{"name":"谈笑诛心","type":"被动","quality":"紫","rate":100,"desc":"敌军被施加负面状态时，有60%概率对敌军随机单体造成110%谋略伤害，每回合最多触发2次","season":1},{"name":"火羽","type":"主动","quality":"紫","rate":40,"desc":"对敌军全体造成150%兵刃伤害，并施加火攻，持续2回合","season":1},{"name":"以战养战","type":"被动","quality":"紫","rate":100,"desc":"武力提升20点，普通攻击后，恢复自身兵力(治疗率110%，受智力和武力影响）","season":1},{"name":"上兵伐谋","type":"指挥","quality":"紫","rate":100,"desc":"回合开始时，对敌军随机单体造成120%谋略伤害 ，上兵伐谋伤害会随着回合数增加，每回合提升伤害10%","season":1},{"name":"迎敌","type":"主动","quality":"紫","rate":50,"desc":"准备1回合，提升自身20%破甲，持续2回合，然后对敌军单体造成440%兵刃伤害，优先选择前排目标","season":1},{"name":"夜袭","type":"追击","quality":"紫","rate":45,"desc":"普通攻击后，对敌军随机两人造成120%兵刃伤害，若自身先攻大于目标则额外造成50%兵刃伤害","season":1},{"name":"揭竿而起","type":"主动","quality":"紫","rate":45,"desc":"对敌军随机两人造成150%兵刃伤害，并对目标施加断粮，持续1回合","season":1},{"name":"文治武功","type":"指挥","quality":"紫","rate":100,"desc":"每个回合行动时有60%概率对敌军随机两人造成100%兵刃和谋略伤害","season":1},{"name":"骁勇之姿","type":"被动","quality":"紫","rate":100,"desc":"自身连击率提升60%，造成伤害提升10%","season":1},{"name":"筹划良策","type":"主动","quality":"紫","rate":50,"desc":"提升自身20点智力，持续2回合，对敌军随机两人造成160%谋略伤害","season":1},{"name":"屈人之兵","type":"主动","quality":"紫","rate":22,"desc":"对敌军随机两人施加缴械，持续1回合 ，若目标已持有缴械，则使其造成伤害降低15%，持续2回合","season":1},{"name":"如沐春风","type":"被动","quality":"紫","rate":100,"desc":"每个回合行动时恢复自身兵力(治疗率140%，受智力和统率影响）","season":1},{"name":"强袭","type":"被动","quality":"紫","rate":100,"desc":"普通攻击后，对敌军随机单体造成该次普通攻击80%的传递伤害","season":1},{"name":"如有神助","type":"被动","quality":"紫","rate":100,"desc":"主动战法发动率提升8%，主动战法伤害提升15%","season":1},{"name":"一计决胜","type":"主动","quality":"紫","rate":35,"desc":"准备1回合，对敌军随机两人造成220%谋略伤害，并施加虛弱状态,持续2回合，若目标已持有虚弱状态，则额外造成50%谋略伤害","season":1},{"name":"临危勇烈","type":"被动","quality":"紫","rate":100,"desc":"自身反击率提升40%，受到普通攻击伤害降低20%","season":1},{"name":"岿然不动","type":"指挥","quality":"橙","rate":100,"desc":"我军全体每消耗2次抵御，我军全体获得1层据守：统率提升24点，可叠加3次，持续到回合结束。回合结束时，恢复我军兵力最低单体兵力（治疗率60%，受智力和统率影响），每持有1层据守，治疗率提升20%","season":14},{"name":"睿虑合图","type":"指挥","quality":"橙","rate":100,"desc":"我军前排受到伤害后，使我军随机2人奇谋提升2%（受智力影响），可叠加15次，持续到战斗结束","season":12},{"name":"千机重城","type":"指挥","quality":"橙","rate":100,"desc":"战斗中，使我军全体获得1层抵御（受统率影响）；当目标消耗抵御时，使其受到的伤害降低8%（受统率影响），造成的谋略伤害提升8%（受统率影响），该效果可叠加2层，持续至本回合结束。若目标已持有2层该效果，则改为对敌军全体造成一次谋略伤害（伤害率40%，受统率影响）。","season":14},{"name":"恃勇克敌","type":"追击","quality":"橙","rate":60,"desc":"普通攻击后，对敌军武力最高的单体造成兵刃伤害（伤害率250%），并使其造成伤害降低20%（受武力影响），持续1回合；有50%概率额外对敌人兵力最低单体造成250%兵刃伤害，并对其施加断粮状态，持续1回合。","season":14},{"name":"焰燎江天","type":"指挥","quality":"橙","rate":100,"desc":"使友军智力最高单体获得“协防”状态。自身受到伤害时，有50%概率由协防队友承担，并使该次伤害降低40%（受智力影响）。协防队友通过自带战法造成谋略伤害前，自身有25%概率（受智力影响）对敌军随机2-3人施加“迟滞”，持续2回合，并对持有迟滞的敌军造成52%谋略伤害。该次伤害无视40%减伤，且目标每持有1层“迟滞”，伤害系数额外提升7%，每回合最多触发2次。","season":15},{"name":"凤仪淑慎","type":"指挥","quality":"橙","rate":100,"desc":"战斗前3回合，我军全体女性武将获得“庇佑”状态。受到伤害降低 20%（受智力影响）；且当受到的单次伤害超过当前 8% 兵力时，由友军队友各自为其分摊 33% 的伤害（每个武将每回合仅可触发一次）。第3回合起，我军女性武将造成的伤害提升 15%（受智力影响），且在行动时会对敌军随机单体造成一次 120% 的伤害（受武力、智力最高属性影响）。","season":15},{"name":"潜师袭远","type":"指挥","quality":"橙","rate":100,"desc":"我军每造成2次自带战法伤害后，自身获得1层潜袭：受到伤害降低5%（受智力影响），可叠加4层，持续到回合结束，满层时，使我军全体造成伤害提升10%（受智力影响），持续1回合。每回合结束时，有50%概率（每持有1层潜袭，额外提升10%）为我军兵力最低单体施加治疗（治疗率160%，受智力影响）","season":15},{"name":"拔刀相向","type":"被动","quality":"橙","rate":100,"desc":"战斗中，自身尝试发动主动战法时，最高属性提升10点，造成伤害提升7%（受最高属性影响），可叠加5次，持续到战斗结束","season":15},{"name":"曲辞谄媚","type":"指挥","quality":"紫","rate":100,"desc":"每个回合开始时，我军智力最高单体造成伤害提升30%，有5%概率使其陷入混乱，持续1回合，混乱概率每回合提升5%。每个回合结束时，令我军智力最高单体对敌方随机单体造成100%谋略伤害","season":1},{"name":"猿臂善射","type":"被动","quality":"紫","rate":100,"desc":"友军普通攻击后，自身有35%的概率对其攻击的目标进行一次额外普通攻击。","season":1}],"bonds":{"三贤同殒":{"content":"部队中缘分武将智力和武力提升5%","members":["姜维","钟会","邓艾"]},"托孤辅主":{"content":"部队中缘分武将造成伤害提升7%","members":["刘禅","诸葛亮","诸葛亮2"]},"昭烈嗣统":{"content":"部队中缘分武将受到伤害降低6%","members":["刘禅","甘夫人","刘备"]},"长坂救主":{"content":"部队中缘分武将受规避率提升6%","members":["刘禅","赵云"]},"乱世相依":{"content":"部队中缘分武将受到谋略伤害降低6%","members":["糜夫人","刘备"]},"五谋臣":{"content":"部队中缘分武将看破提升5%，受到伤害降低4%","members":["郭嘉","程昱","荀彧","荀攸","贾诩"]},"三分天下":{"content":"部队中缘分武将受到伤害降低6%","members":["曹操","刘备","孙权"]},"虎卫御侮":{"content":"部队中缘分武将普通攻击伤害提升12%","members":["曹操","许褚","典韦"]},"夺射锦袍":{"content":"部队中缘分武将破甲提升5%","members":["许褚","徐晃"]},"五子良将":{"content":"部队中缘分武将破甲提升6%","members":["乐进","张辽","于禁","张郃","徐晃"]},"河北庭将":{"content":"部队中缘分武将武力提升20点","members":["张郃","颜良","文丑"]},"曹魏宗将":{"content":"部队中缘分武将最高属性提升15点","members":["曹纯","夏侯渊","夏侯惇","曹仁","曹洪","曹真"]},"乱世红颜":{"content":"战斗开始时，部队中缘分武将获得2层抵御","members":["貂蝉","蔡文姬","邹氏","甄洛","王异"]},"珠联璧合":{"content":"部队中缘分武将受到谋略伤害降低6%","members":["刘备","孙尚香"]},"桃园结义":{"content":"第3回合时，部队中缘分武将行动前驱散自身随机1种负面状态","members":["刘备","关羽","张飞"]},"义薄云天":{"content":"部队中缘分武将破甲提升6%","members":["关银屏","关羽","关平","周仓"]},"五虎上将":{"content":"部队中缘分武将会心几率提升10%","members":["关羽","张飞","黄忠","赵云","马超"]},"国之栋梁":{"content":"部队中缘分武将谋略伤害提升8%","members":["诸葛亮2","司马懿","诸葛亮","周瑜","周瑜2"]},"西蜀之智":{"content":"部队中缘分武将受到谋略伤害降低8%","members":["诸葛亮2","庞统","法正","诸葛亮","徐庶"]},"才堪相配":{"content":"部队中缘分武将受到的治疗效果提升8%","members":["诸葛亮2","诸葛亮","黄月英"]},"老当益壮":{"content":"部队中缘分武将受到伤害降低5%","members":["黄忠","程普","黄盖"]},"西凉铁骑":{"content":"部队中缘分武将追击战法伤害提升8%","members":["马超","马云禄","马腾"]},"志继江东":{"content":"部队中缘分武将造成伤害提升7%","members":["孙坚","孙策","孙权","孙尚香","孙坚2"]},"折冲左右":{"content":"部队中缘分武将武力提升20点","members":["孙权","甘宁","周泰"]},"馨香俎豆":{"content":"部队中缘分武将统率提升20点","members":["孙策","大乔"]},"神亭酣战":{"content":"部队中缘分武将武力提升20点","members":["孙策","太史慈"]},"吴宫冷闭":{"content":"部队中缘分武将智力提升20点","members":["小乔","大乔","步练师"]},"顾曲唱和":{"content":"部队中缘分武将主动战法发动率提升4%","members":["小乔","周瑜","周瑜2"]},"东吴大都督":{"content":"部队中缘分武将获得8%攻心","members":["陆逊","鲁肃","周瑜","吕蒙","周瑜2"]},"士别三日":{"content":"战斗第3回合开始时，部队中缘分武将受到主动战法伤害降低12%","members":["鲁肃","吕蒙"]},"弯弓饮羽":{"content":"部队中缘分武将普通攻击伤害提升8%","members":["太史慈","甘宁","凌统"]},"苦肉计":{"content":"部队中缘分武将首次受到来自友方的伤害后，受到主动战法伤害降低12%","members":["周瑜","黄盖","周瑜2"]},"江表虎臣":{"content":"部队中缘分武将统率提升10点，受到伤害降低3%","members":["黄盖","甘宁","徐盛","程普","周泰","凌统","蒋钦","丁奉","董袭","韩当","陈武","潘璋","蒋钦2"]},"骁龙飞将":{"content":"部队中缘分武将反击率提升10%","members":["张辽","陈宫","吕布"]},"秋波送情":{"content":"部队中缘分武将受到普通攻击伤害降低12%","members":["吕布","貂蝉"]},"汉末兴乱":{"content":"部队中缘分武将统率提升20点","members":["吕布","李儒","华雄","董卓"]},"四世三公":{"content":" 部队中缘分武将受到谋略伤害降低3%，受到兵刃伤害降低3%","members":["袁绍","袁术"]},"黄巾起义":{"content":"战斗前2回合 ，部队中缘分武将主动战法发动率提升8%","members":["张角","张宝","张梁","张曼成","张宁"]},"承继太平":{"content":"部队中缘分武将受到兵刃伤害降低6%","members":["张角","张宁"]},"缘系皇思":{"content":"部队中缘分武将受到兵刃伤害降低6%","members":["刘备","甘夫人"]},"道法自然":{"content":"战斗前3回合，部队中缘分武将发动准备战法时，有20%概率跳过1回合","members":["张角","于吉","左慈","南华老仙"]},"薪火相传":{"content":"部队中缘分武将智力和统率提升6%","members":["诸葛亮","姜维","诸葛亮2"]},"共承天地":{"content":"部队中缘分武将前3回合受到伤害降低12%","members":["孙权","步练师"]},"仙人抚顶":{"content":"部队中缘分武将受到谋略伤害降低6%","members":["左慈","张宁"]},"懿德芳姿":{"content":"部队中缘分武将受到伤害时，有35%概率令伤害来源降低5点","members":["王异","步练师","大乔","甄洛","张春华","吴国太"]},"西州雄骏":{"content":"部队中缘分武将兵刃伤害提升5%","members":["马腾","马超"]},"汉末栋梁":{"content":"部队中缘分武将受到伤害降低5%","members":["皇甫嵩2","朱儁","卢植","皇甫嵩"]},"枭鸾同谋":{"content":"部队中缘分武将造成谋略伤害时有35%概率获得1种布阵状态(优先获得不同状态)，每个回合可触发1次","members":["张春华","司马懿"]},"嗣业承乾":{"content":"部队中缘分武将统率提升20点","members":["曹丕","曹操"]},"柱石之臣":{"content":"部队中缘分武将对持有异常状态的目标造成的伤害提升8%","members":["张昭","陆逊","周瑜","陆抗","诸葛瑾","周瑜2"]},"锋矢陷阵":{"content":"部队中缘分武将兵刃伤害提升5%","members":["吕布","高顺"]},"魏阙凝妆":{"content":"部队中缘分武将受到兵刃伤害降低6%","members":["曹丕","甄洛"]},"懿范长存":{"content":"部队中缘分武将前3回合受到兵刃伤害降低15%","members":["卞夫人","曹丕"]},"武皇宣后":{"content":"部队中缘分武将前3回合受到谋略伤害降低15%","members":["卞夫人","曹操"]},"义烈同途":{"content":"部队中缘分武将行动时，有50%概率对敌军随机单体施加畏惧效果","members":["魏延","黄忠"]},"南疆烽沏":{"content":"部队中缘分武将视作夷族，我军每存在一个夷族武将，全体夷族受到伤害降低6%","members":["孟获","祝融","沙摩柯","木鹿大王"]},"诸葛望族":{"content":"部队中缘分武将破甲和看破提升，我军每存在一个诸葛望族缘分中的武将，诸葛望族缘分中全体武将破甲和看破提升5%","members":["诸葛瑾","诸葛亮","诸葛亮2"]},"陈仓双壁":{"content":"部队中缘分武将前4回合受到伤害降低10%","members":["郝昭","王双"]}}};
 </script>
 <script>
-/* ================= 基础 ================= */
 const $ = (s) => document.querySelector(s);
 const HERO = Object.fromEntries(DB.heroes.map((h) => [h.name, h]));
 const SKILL = Object.fromEntries(DB.skills.map((s) => [s.name, s]));
@@ -181,389 +209,342 @@ const QUAL = { "橙": 100, "紫": 72, "蓝": 46, "绿": 30 };
 const qScore = (q) => QUAL[q] || 40;
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 
-/* 本期初始池（用户截图） */
+/* 7 轮计划 */
+const PLAN = ["hero", "skill", "skill", "hero", "skill", "skill", "orb"];
+const TYPE_NAME = { hero: "武将三选一", skill: "战法三选一", orb: "锦囊" };
+
 const PRESET = {
   heroes: ["貂蝉", "甄洛", "张飞", "夏侯惇"],
   skills: ["决水破敌", "束手无策", "避其锐气", "乱敌方阵", "揭竿而起", "文治武功", "屈人之兵", "穷追不舍"],
 };
 
-/* ================= 状态 ================= */
-const LS = "sanmou_yanwu_v1";
-let S = load() || freshState();
-function freshState() {
+const LS = "sanmou_yanwu_v2";
+let S = load() || fresh();
+function fresh() {
   return {
     season: 18,
     initialHeroes: [...PRESET.heroes],
     initialSkills: [...PRESET.skills],
-    rosterHeroes: [],
-    rosterSkills: [],
-    round: 1,
-    teams: [[], [], []],
+    heroes: [], skills: [],         // 仓库
+    round: 1,                        // 1..7
+    support: { hero: "", skills: [] },
     picked: [],
   };
 }
 function save() { try { localStorage.setItem(LS, JSON.stringify(S)); } catch (e) {} }
 function load() { try { const v = localStorage.getItem(LS); return v ? JSON.parse(v) : null; } catch (e) { return null; } }
 
-/* ================= 评分 ================= */
-function heroPower(h) {
-  if (!h || !h.growth) return 0;
-  const g = h.growth;
-  return (+g.wu || 0) + (+g.zhi || 0) + (+g.tong || 0) + (+g.xian || 0);
-}
+/* ---------- 评分 ---------- */
+function heroPower(h) { const g = h && h.growth; return g ? (+g.wu || 0) + (+g.zhi || 0) + (+g.tong || 0) + (+g.xian || 0) : 0; }
 function isPhysical(h) { return h && (+h.growth.wu || 0) > (+h.growth.zhi || 0); }
-
-function campCount(heroes) {
-  const c = {};
-  heroes.forEach((n) => { const h = HERO[n]; if (h) c[h.camp] = (c[h.camp] || 0) + 1; });
-  return c;
+function countBy(list, fn) { const o = {}; list.forEach((x) => { const k = fn(x); if (k) o[k] = (o[k] || 0) + 1; }); return o; }
+function maxSame(o) { return Math.max(0, ...Object.values(o)); }
+function activeBonds(heroes) {
+  return Object.keys(BONDS).filter((k) => BONDS[k] && BONDS[k].members && BONDS[k].members.filter((m) => heroes.includes(m)).length >= 2)
+    .map((k) => ({ name: k, content: BONDS[k].content }));
 }
-function troopCount(heroes) {
-  const t = {};
-  heroes.forEach((n) => { const h = HERO[n]; if (h) t[h.troop] = (t[h.troop] || 0) + 1; });
-  return t;
-}
-function maxSame(obj) { return Math.max(0, ...Object.values(obj)); }
 
-/** 一队的分：heroes 3 个名，skills 6 个名 */
 function scoreTeam(heroes, skills) {
   const hs = heroes.filter(Boolean).map((n) => HERO[n]).filter(Boolean);
   if (!hs.length) return { total: 0, parts: {}, n: 0 };
-
   const attr = clamp((hs.reduce((a, h) => a + heroPower(h), 0) / hs.length - 450) / 340 * 100, 0, 100);
-
   const qs = [];
   hs.forEach((h) => { if (h.skill) qs.push(qScore((SKILL[h.skill] || {}).quality)); });
   skills.filter(Boolean).forEach((n) => qs.push(qScore((SKILL[n] || {}).quality)));
   const skill = qs.length ? qs.reduce((a, b) => a + b, 0) / qs.length : 0;
-
-  const types = new Set();
-  skills.filter(Boolean).forEach((n) => { const s = SKILL[n]; if (s && s.type) types.add(s.type); });
+  const types = new Set(); skills.filter(Boolean).forEach((n) => { const s = SKILL[n]; if (s && s.type) types.add(s.type); });
   const comp = [0, 40, 70, 90, 100][Math.min(types.size, 4)];
-
-  const tc = maxSame(troopCount(heroes));
+  const tc = maxSame(countBy(heroes, (n) => (HERO[n] || {}).troop));
   const troop = tc >= 3 ? 100 : tc === 2 ? 80 : 55;
-
-  const cc = maxSame(campCount(heroes));
+  const cc = maxSame(countBy(heroes, (n) => (HERO[n] || {}).camp));
   const camp = cc >= 3 ? 100 : cc === 2 ? 70 : 30;
-
-  const bonds = activeBonds(heroes).length;
-  const bondScore = Math.min(100, bonds * 50);
-
-  const total = Math.round(
-    attr * 0.35 + skill * 0.30 + comp * 0.15 + troop * 0.10 + camp * 0.10 + bondScore * 0.05
-  );
-  return { total, parts: { attr, skill, comp, troop, camp, bonds }, n: hs.length, types: [...types] };
+  const bondScore = Math.min(100, activeBonds(heroes).length * 50);
+  const total = Math.round(attr * .35 + skill * .30 + comp * .15 + troop * .10 + camp * .10 + bondScore * .05);
+  return { total, parts: { attr, skill, comp, troop, camp }, n: hs.length, types: [...types] };
 }
 
-function activeBonds(heroes) {
-  return Object.keys(BONDS).filter((k) => {
-    const b = BONDS[k];
-    return b && b.members && b.members.filter((m) => heroes.includes(m)).length >= 2;
-  }).map((k) => ({ name: k, content: BONDS[k].content }));
-}
-
-/* ================= 自动分三队 ================= */
+/* 把武将按强度排序后分三队（多出来的进替补） */
 function autoTeams(heroes) {
-  const list = [...heroes];
-  if (!list.length) return [[], [], []];
-  // 贪心：每个兵种人数多的优先填一队
+  const sorted = [...new Set(heroes)].filter((n) => HERO[n]).sort((a, b) => heroPower(HERO[b]) - heroPower(HERO[a]));
   const groups = [[], [], []];
-  const byTroop = {};
-  list.forEach((n) => { const h = HERO[n]; const t = h ? h.troop : "?"; (byTroop[t] = byTroop[t] || []).push(n); });
-  const sorted = Object.values(byTroop).sort((a, b) => b.length - a.length);
-
-  let gi = 0;
-  sorted.forEach((g) => {
-    // 先尝试整组塞进一队
-    let placed = false;
-    for (let k = 0; k < 3; k++) {
-      if (groups[k].length + g.length <= 3 && groups[k].length === 0) {
-        groups[k] = groups[k].concat(g); placed = true; break;
-      }
-    }
-    if (!placed) {
-      g.forEach((n) => {
-        for (let k = 0; k < 3; k++) { if (groups[k].length < 3) { groups[k].push(n); return; } }
-      });
-    }
-  });
+  sorted.forEach((n, i) => { groups[i % 3].push(n); });
+  // 同兵种微调：把某队换成同兵种优先
   return groups.map((g) => g.slice(0, 3));
 }
 
-/* 给一队分配战法：物理将给兵刃，法系给谋略 */
 function assignSkills(heroes, pool) {
   const used = new Set();
   const phys = [], magic = [];
-  const free = pool.filter((n) => !used.has(n));
-  free.forEach((n) => {
+  pool.filter(Boolean).forEach((n) => {
     const s = SKILL[n]; if (!s) return;
     const t = s.desc || "";
-    if (/兵刃/.test(t) && !/谋略/.test(t)) phys.push(n);
-    else magic.push(n);
+    (/兵刃/.test(t) && !/谋略/.test(t) ? phys : magic).push(n);
   });
   const out = {};
   heroes.forEach((n) => {
     const h = HERO[n]; if (!h) return;
-    const primary = isPhysical(h) ? phys : magic;
-    const secondary = isPhysical(h) ? magic : phys;
+    const first = isPhysical(h) ? phys : magic;
+    const second = isPhysical(h) ? magic : phys;
     const pick = [];
-    [primary, secondary].forEach((arr) => {
-      for (const s of arr) { if (!used.has(s) && pick.length < 2) { used.add(s); pick.push(s); } }
-    });
+    [first, second].forEach((arr) => { for (const s of arr) { if (!used.has(s) && pick.length < 2) { used.add(s); pick.push(s); } } });
     out[n] = pick;
   });
   return out;
 }
 
-function rebuildTeams() {
-  const teams = autoTeams(S.rosterHeroes);
-  S.teams = teams;
-  S.skillAssignment = assignSkills(teams.flat(), S.rosterSkills);
-  save();
-}
-
-/* ================= 评估一组候选 ================= */
-function evaluateOffer(offer) {
-  const simHeroes = [...S.rosterHeroes];
-  if (offer.hero && !simHeroes.includes(offer.hero)) simHeroes.push(offer.hero);
-  const simSkills = [...S.rosterSkills];
-  offer.skills.filter(Boolean).forEach((n) => { if (!simSkills.includes(n)) simSkills.push(n); });
-
-  const before = totalScore(S.rosterHeroes, S.rosterSkills);
-  const after = totalScore(simHeroes, simSkills);
-  const delta = after - before;
-
-  const reasons = [];
-  const h = offer.hero ? HERO[offer.hero] : null;
-  if (h) {
-    const camps = campCount(simHeroes);
-    const troops = troopCount(simHeroes);
-    if (camps[h.camp] >= 3) reasons.push(`凑满 3 ${h.camp}，阵营 +10%`);
-    else if (camps[h.camp] === 2) reasons.push(`2 ${h.camp}，阵营 +5%`);
-    if (troops[h.troop] >= 3) reasons.push(`${h.troop}兵满 3 人，吃满同兵种增益`);
-    const bonds = activeBonds(simHeroes);
-    if (bonds.length) reasons.push(`激活缘分「${bonds.map((b) => b.name).join("/")}」`);
-    if (isPhysical(h) && heroPower(h) > 680) reasons.push(`物理核（武力 ${h.growth.wu}）`);
-    if (!isPhysical(h) && (+h.growth.zhi || 0) > 180) reasons.push(`法系核（智力 ${h.growth.zhi}）`);
-  }
-  const newSkills = offer.skills.filter(Boolean);
-  if (newSkills.length) {
-    const types = new Set(newSkills.map((n) => (SKILL[n] || {}).type).filter(Boolean));
-    reasons.push(`战法类型：${[...types].join("/")}`);
-  }
-  return { delta, after, reasons, simHeroes, simSkills };
-}
-
 function totalScore(heroes, skills) {
   const teams = autoTeams(heroes);
-  let sum = 0;
-  teams.forEach((t) => {
+  return Math.round(teams.reduce((sum, t) => {
     const asg = assignSkills(t, skills);
-    const sk = t.flatMap((n) => asg[n] || []);
-    sum += scoreTeam(t, sk).total;
-  });
-  return Math.round(sum);
+    return sum + scoreTeam(t, t.flatMap((n) => asg[n] || [])).total;
+  }, 0));
 }
 
-/* ================= 界面：初始池 ================= */
+function currentHeroes() { return [...S.initialHeroes, ...S.heroes]; }
+function currentSkills() { return [...S.initialSkills, ...S.skills]; }
+
+/* ---------- 评估一组（3 张同类卡） ---------- */
+function evaluateOffer(cards) {
+  const type = PLAN[S.round - 1];
+  const before = totalScore(currentHeroes(), currentSkills());
+  let simH = currentHeroes(), simS = currentSkills();
+  const valid = cards.filter(Boolean);
+  if (type === "hero") simH = [...simH, ...valid.filter((n) => HERO[n] && !simH.includes(n))];
+  else simS = [...simS, ...valid.filter((n) => SKILL[n] && !simS.includes(n))];
+  const after = totalScore(simH, simS);
+  const reasons = [];
+  if (type === "hero") {
+    const hs = valid.filter((n) => HERO[n]);
+    if (hs.length) {
+      const camps = countBy([...simH].slice(0, 9), (n) => (HERO[n] || {}).camp);
+      const troops = countBy([...simH].slice(0, 9), (n) => (HERO[n] || {}).troop);
+      const topCamp = Object.entries(camps).sort((a, b) => b[1] - a[1])[0];
+      if (topCamp && topCamp[1] >= 3) reasons.push(`阵营 ${topCamp[0]} 可凑 ${topCamp[1]} 人（最多 +10%）`);
+      const topTroop = Object.entries(troops).sort((a, b) => b[1] - a[1])[0];
+      if (topTroop && topTroop[1] >= 3) reasons.push(`${topTroop[0]}兵 ${topTroop[1]} 人，可吃满同兵种增益`);
+      const b = activeBonds([...simH]);
+      if (b.length) reasons.push(`缘分：${b.map((x) => x.name).join("/")}`);
+      reasons.push("武将：" + hs.map((n) => `${n}(${(HERO[n] || {}).troop || "?"})`).join("、"));
+    }
+  } else if (type === "skill") {
+    const ss = valid.filter((n) => SKILL[n]);
+    const types = new Set(ss.map((n) => (SKILL[n] || {}).type).filter(Boolean));
+    if (ss.length) reasons.push("战法类型：" + [...types].join("/"));
+    const q = ss.map((n) => (SKILL[n] || {}).quality).join("/");
+    if (q) reasons.push("品质：" + q);
+  }
+  return { after, delta: after - before, reasons };
+}
+
+/* ---------- 渲染：初始池 ---------- */
 function renderInitial() {
-  const hBox = $("#initHeroes"), sBox = $("#initSkills");
-  hBox.innerHTML = S.initialHeroes.map((n, i) => {
+  $("#initHeroes").innerHTML = S.initialHeroes.map((n, i) => {
     const h = HERO[n] || {};
     return `<div class="chip"><span class="camp ${h.camp || "群"}">${h.camp || "?"}</span>${n}
-      <span class="kv">${h.troop || ""}</span>
-      <span style="cursor:pointer;color:#6b7684" data-delh="${i}">×</span></div>`;
-  }).join("") || '<span class="muted">还没有武将</span>';
-  sBox.innerHTML = S.initialSkills.map((n, i) => {
+      <span class="kv">${h.troop || ""}</span><span style="cursor:pointer;color:#6b7684" data-dh="${i}">×</span></div>`;
+  }).join("") || '<span class="muted">空</span>';
+  $("#initSkills").innerHTML = S.initialSkills.map((n, i) => {
     const s = SKILL[n] || {};
     return `<div class="chip">${n}<span class="kv">${s.type || ""}</span>
-      <span style="cursor:pointer;color:#6b7684" data-dels="${i}">×</span></div>`;
-  }).join("") || '<span class="muted">还没有战法</span>';
+      <span style="cursor:pointer;color:#6b7684" data-ds="${i}">×</span></div>`;
+  }).join("") || '<span class="muted">空</span>';
   $("#initInfo").textContent = `武将 ${S.initialHeroes.length}/4 · 战法 ${S.initialSkills.length}/8`;
-  hBox.querySelectorAll("[data-delh]").forEach((el) => el.onclick = () => { S.initialHeroes.splice(+el.dataset.delh, 1); save(); renderInitial(); });
-  sBox.querySelectorAll("[data-dels]").forEach((el) => el.onclick = () => { S.initialSkills.splice(+el.dataset.dels, 1); save(); renderInitial(); });
+  $("#initHeroes").querySelectorAll("[data-dh]").forEach((e) => e.onclick = () => { S.initialHeroes.splice(+e.dataset.dh, 1); save(); renderAll(); });
+  $("#initSkills").querySelectorAll("[data-ds]").forEach((e) => e.onclick = () => { S.initialSkills.splice(+e.dataset.ds, 1); save(); renderAll(); });
 }
 
-/* ================= 界面：本轮候选 ================= */
-let OFFERS = [
-  { hero: "", skills: ["", ""] },
-  { hero: "", skills: ["", ""] },
-  { hero: "", skills: ["", ""] },
-];
+/* ---------- 渲染：轮次 ---------- */
+let OFFERS = [["", "", ""], ["", "", ""], ["", "", ""]];
 
-function renderOffers() {
-  $("#offers").innerHTML = OFFERS.map((o, i) => `
+function renderRound() {
+  const started = S.round >= 1 && (S.heroes.length + S.skills.length > 0 || S.picked.length > 0 || S.round > 1);
+  $("#roundCard").style.display = started ? "" : "none";
+  if (!started) return;
+
+  const type = PLAN[Math.min(S.round - 1, 6)];
+  $("#roundNo").textContent = Math.min(S.round, 7);
+  $("#roundType").textContent = TYPE_NAME[type];
+  $("#roundNeed").textContent = type === "hero" ? "每组 3 名武将" : type === "skill" ? "每组 3 个战法" : "三选一";
+
+  $("#steps").innerHTML = PLAN.map((t, i) => {
+    const n = i + 1;
+    const cls = n < S.round ? "done" : n === S.round ? "cur" : "";
+    return `<span class="step ${cls}">${n}.${t === "hero" ? "将" : t === "skill" ? "法" : "锦囊"}</span>`;
+  }).join("");
+
+  if (type === "orb") {
+    $("#roundDesc").textContent = "第 7 轮锦囊：三选一 —— 重摇 1 名非支援武将 / 重摇 2 个非支援战法 / 加 1 个紫色支援战法。录不了就跳过。";
+    $("#offers").innerHTML = `<div class="offer"><h3>锦囊选项</h3>
+      <div class="muted">1) 重摇 1 名非支援武将<br>2) 重摇 2 个非支援战法<br>3) 加 1 个紫色支援战法</div>
+      <div style="margin-top:8px"><button class="act" data-orb="1">选 1</button>
+      <button class="act" data-orb="2">选 2</button>
+      <button class="act" data-orb="3">选 3</button></div></div>`;
+    $("#offers").querySelectorAll("[data-orb]").forEach((b) => b.onclick = () => {
+      S.picked.push("orb" + b.dataset.orb); S.round = 8; save(); renderAll();
+    });
+    $("#analyzeBox").innerHTML = "";
+    return;
+  }
+
+  $("#roundDesc").textContent = type === "hero"
+    ? "录 3 组，每组 3 名武将（游戏里一次给 3 组、每组 3 个）。"
+    : "录 3 组，每组 3 个战法。";
+  $("#offers").innerHTML = OFFERS.map((g, i) => `
     <div class="offer">
       <h3>第 ${i + 1} 组</h3>
-      <div class="row"><div class="cmb" data-kind="hero" data-i="${i}">
-        <input type="text" placeholder="武将（留空=本组只有战法）" value="${o.hero || ""}">
-        <div class="cmb-list"></div>
-      </div></div>
-      <div class="row" style="margin-top:8px">
-        <div class="cmb" data-kind="skill" data-i="${i}" data-k="0"><input type="text" placeholder="战法 1" value="${o.skills[0] || ""}"><div class="cmb-list"></div></div>
-        <div class="cmb" data-kind="skill" data-i="${i}" data-k="1"><input type="text" placeholder="战法 2" value="${o.skills[1] || ""}"><div class="cmb-list"></div></div>
+      <div class="slot3">
+        ${[0, 1, 2].map((k) => `<div class="cmb" data-kind="${type}" data-g="${i}" data-k="${k}">
+          <input type="text" placeholder="${type === "hero" ? "武将" : "战法"} ${k + 1}" value="${g[k] || ""}">
+          <div class="cmb-list"></div></div>`).join("")}
       </div>
     </div>`).join("");
   bindCombos();
 }
 
-/* ================= 组合框 ================= */
 function bindCombos() {
   document.querySelectorAll(".cmb").forEach((wrap) => {
     const input = wrap.querySelector("input");
     const list = wrap.querySelector(".cmb-list");
     const kind = wrap.dataset.kind;
     const source = kind === "hero" ? DB.heroes.map((h) => h.name) : DB.skills.map((s) => s.name);
+    const isOffer = wrap.dataset.g !== undefined;
+    const role = wrap.dataset.role;
 
+    const write = (v) => {
+      if (role === "sup") {
+        if (kind === "hero") S.support.hero = v;
+        else S.support.skills[+wrap.dataset.k - 1] = v;
+      } else if (isOffer) {
+        OFFERS[+wrap.dataset.g][+wrap.dataset.k] = v;
+      }
+    };
     const show = () => {
       const q = input.value.trim().toLowerCase();
-      const hits = source.filter((n) => !q || n.toLowerCase().includes(q)).slice(0, 60);
+      const hits = source.filter((n) => !q || n.toLowerCase().includes(q)).slice(0, 50);
       list.innerHTML = hits.length ? hits.map((n) => {
         const meta = kind === "hero" ? ((HERO[n] || {}).camp + "·" + (HERO[n] || {}).troop) : ((SKILL[n] || {}).type || "");
         return `<div class="cmb-item" data-v="${n}">${n}<span class="kv" style="float:right">${meta}</span></div>`;
       }).join("") : '<div class="cmb-item muted">无匹配</div>';
       list.classList.add("on");
     };
-    const commit = (v) => {
-      const i = +wrap.dataset.i;
-      if (kind === "hero") OFFERS[i].hero = v;
-      else OFFERS[i].skills[+wrap.dataset.k] = v;
-      input.value = v; list.classList.remove("on");
-    };
+    const commit = (v) => { write(v); input.value = v; list.classList.remove("on"); };
     input.onfocus = show;
-    input.oninput = show;
+    input.oninput = () => { const v = input.value.trim(); if (source.includes(v)) write(v); show(); };
     input.onblur = () => setTimeout(() => list.classList.remove("on"), 160);
     input.onkeydown = (e) => {
       const items = [...list.querySelectorAll(".cmb-item[data-v]")];
       const cur = list.querySelector(".cmb-item.sel");
       if (e.key === "ArrowDown" || e.key === "ArrowUp") {
         e.preventDefault(); if (!items.length) return;
-        let idx = cur ? items.indexOf(cur) : -1;
-        idx += e.key === "ArrowDown" ? 1 : -1;
-        if (idx < 0) idx = items.length - 1; if (idx >= items.length) idx = 0;
-        items.forEach((x) => x.classList.remove("sel")); items[idx].classList.add("sel");
-        items[idx].scrollIntoView({ block: "nearest" });
+        let i = cur ? items.indexOf(cur) : -1; i += e.key === "ArrowDown" ? 1 : -1;
+        if (i < 0) i = items.length - 1; if (i >= items.length) i = 0;
+        items.forEach((x) => x.classList.remove("sel")); items[i].classList.add("sel");
+        items[i].scrollIntoView({ block: "nearest" });
       } else if (e.key === "Enter") { e.preventDefault(); const t = cur || items[0]; if (t) commit(t.dataset.v); }
-      else if (e.key === "Escape") { list.classList.remove("on"); }
+      else if (e.key === "Escape") list.classList.remove("on");
     };
     list.onmousedown = (e) => { const it = e.target.closest(".cmb-item[data-v]"); if (it) { e.preventDefault(); commit(it.dataset.v); } };
   });
 }
 
-/* ================= 分析 ================= */
+/* ---------- 分析 / 采纳 ---------- */
 function analyze() {
-  const results = OFFERS.map((o, i) => ({ i, ...evaluateOffer(o) }));
-  const best = results.reduce((a, b) => (b.delta > a.delta ? b : a), results[0]);
-  $("#analyzeBox").innerHTML = `<div class="msg ok">推荐：<b>第 ${best.i + 1} 组</b>（整体分 ${best.after}，较当前 ${best.delta >= 0 ? "+" : ""}${best.delta}）</div>`
-    + results.map((r) => `<div class="msg ${r.i === best.i ? "ok" : "warn"}">
+  const res = OFFERS.map((g, i) => ({ i, ...evaluateOffer(g) }));
+  const best = res.reduce((a, b) => (b.delta > a.delta ? b : a), res[0]);
+  $("#analyzeBox").innerHTML = `<div class="msg ok">推荐 <b>第 ${best.i + 1} 组</b>：整体 ${best.after}（${best.delta >= 0 ? "+" : ""}${best.delta}）</div>`
+    + res.map((r) => `<div class="msg ${r.i === best.i ? "ok" : "warn"}">
         <b>第 ${r.i + 1} 组</b>　整体 ${r.after}　<span style="color:${r.delta >= 0 ? "#7ee0bd" : "#f0b27a"}">${r.delta >= 0 ? "+" : ""}${r.delta}</span>
         ${r.reasons.length ? "<br><span class='kv'>" + r.reasons.join("　·　") + "</span>" : ""}
-        <div style="margin-top:6px"><button class="act" data-take="${r.i}">采纳这组</button></div>
-      </div>`).join("");
-  document.querySelectorAll("[data-take]").forEach((b) => b.onclick = () => takeOffer(+b.dataset.take));
-  // 高亮
+        <div style="margin-top:6px"><button class="act" data-take="${r.i}">采纳这组</button></div></div>`).join("");
+  $("#analyzeBox").querySelectorAll("[data-take]").forEach((b) => b.onclick = () => take(+b.dataset.take));
   document.querySelectorAll(".offer").forEach((el, i) => el.classList.toggle("best", i === best.i));
 }
 
-function takeOffer(i) {
-  const o = OFFERS[i];
-  if (o.hero && !S.rosterHeroes.includes(o.hero)) S.rosterHeroes.push(o.hero);
-  o.skills.filter(Boolean).forEach((n) => { if (!S.rosterSkills.includes(n)) S.rosterSkills.push(n); });
+function take(i) {
+  const type = PLAN[Math.min(S.round - 1, 6)];
+  const cards = OFFERS[i].filter(Boolean);
+  if (type === "hero") cards.forEach((n) => { if (HERO[n] && !currentHeroes().includes(n)) S.heroes.push(n); });
+  else cards.forEach((n) => { if (SKILL[n] && !currentSkills().includes(n)) S.skills.push(n); });
   S.picked.push(i);
-  S.round++;
-  OFFERS = [{ hero: "", skills: ["", ""] }, { hero: "", skills: ["", ""] }, { hero: "", skills: ["", ""] }];
-  rebuildTeams();
+  S.round = Math.min(S.round + 1, 8);
+  OFFERS = [["", "", ""], ["", "", ""], ["", "", ""]];
   save(); renderAll();
 }
 
-/* ================= 三队渲染 ================= */
+/* ---------- 三队 ---------- */
 function renderTeams() {
-  const teams = S.teams && S.teams.length ? S.teams : autoTeams(S.rosterHeroes);
-  S.teams = teams;
-  const asg = S.skillAssignment || assignSkills(teams.flat(), S.rosterSkills);
-  $("#teamsCard").style.display = S.rosterHeroes.length ? "" : "none";
+  const hs = currentHeroes();
+  const teams = autoTeams(hs);
+  const asg = assignSkills(teams.flat(), currentSkills());
+  $("#teamsCard").style.display = hs.length ? "" : "none";
+  $("#poolCard").style.display = hs.length ? "" : "none";
+  $("#supportCard").style.display = S.round > 6 ? "" : "none";
+
   $("#teams").innerHTML = teams.map((t, i) => {
-    const hs = t.map((n) => HERO[n]).filter(Boolean);
     const sk = t.flatMap((n) => asg[n] || []);
     const sc = scoreTeam(t, sk);
     const color = sc.total >= 75 ? "var(--ok)" : sc.total >= 60 ? "var(--gold)" : "var(--warn)";
-    return `<div class="team">
-      <h4>队伍 ${i + 1}<span class="score" style="color:${color}">${sc.n ? sc.total : "—"}</span></h4>
+    return `<div class="team"><h4>队伍 ${i + 1}<span style="color:${color};font-weight:700">${sc.n ? sc.total : "—"}</span></h4>
       ${t.length ? t.map((n, si) => {
         const h = HERO[n] || {};
-        return `<div class="hrow">
-          <span class="tag">${si === 0 ? "主" : "副"}</span>
-          <span class="nm">${n}</span>
-          <span class="camp ${h.camp || "群"}">${h.camp || "?"}</span>
+        return `<div class="hrow"><span class="tag">${si === 0 ? "主" : "副"}</span>
+          <span class="nm">${n}</span><span class="camp ${h.camp || "群"}">${h.camp || "?"}</span>
           <span class="tag">${h.troop || "?"}</span>
-          <span class="skills">${(asg[n] || []).join(" / ") || "—"}</span>
-        </div>`;
+          <span class="skills">${(asg[n] || []).join(" / ") || "—"}</span></div>`;
       }).join("") : '<div class="muted">空</div>'}
     </div>`;
   }).join("");
 
-  const allBonds = activeBonds(S.rosterHeroes);
-  $("#bondsBox").innerHTML = allBonds.length
-    ? `<div class="msg ok">缘分：${allBonds.map((b) => "「" + b.name + "」" + (b.content || "")).join("<br>")}</div>`
-    : "";
-  $("#teamsInfo").textContent = `武将 ${S.rosterHeroes.length} · 战法 ${S.rosterSkills.length}`;
+  $("#poolInfo").textContent = `武将 ${hs.length}/10 · 战法 ${currentSkills().length}/20`;
+  $("#poolHeroes").innerHTML = hs.map((n) => {
+    const h = HERO[n] || {};
+    return `<div class="chip"><span class="camp ${h.camp || "群"}">${h.camp || "?"}</span>${n}<span class="kv">${h.troop || ""}</span></div>`;
+  }).join("");
+  $("#poolSkills").innerHTML = currentSkills().map((n) => `<div class="chip">${n}<span class="kv">${(SKILL[n] || {}).type || ""}</span></div>`).join("");
+
+  const b = activeBonds(hs);
+  $("#bondsBox").innerHTML = b.length ? `<div class="msg ok">缘分：${b.map((x) => "「" + x.name + "」" + (x.content || "")).join("<br>")}</div>` : "";
+  $("#teamsInfo").textContent = `上阵 ${teams.flat().length} 人`;
 }
 
-/* ================= 图片导出 ================= */
+/* ---------- 图片 ---------- */
 function exportImage() {
-  const W = 1240, pad = 46, rowH = 62;
-  const teams = S.teams;
-  const asg = S.skillAssignment || {};
-  let H = 150 + teams.length * (56 + rowH * 3 + 26) + 60;
-
-  const c = document.createElement("canvas");
-  c.width = W; c.height = H;
+  const W = 1240, pad = 46, rowH = 60;
+  const teams = autoTeams(currentHeroes());
+  const asg = assignSkills(teams.flat(), currentSkills());
+  let H = 150 + 3 * (52 + rowH * 3 + 26) + 60;
+  const c = document.createElement("canvas"); c.width = W; c.height = H;
   const g = c.getContext("2d");
   g.fillStyle = "#0f1115"; g.fillRect(0, 0, W, H);
-
   g.fillStyle = "#e6edf3"; g.font = "bold 30px 'Microsoft YaHei',sans-serif";
   g.fillText("三谋演武 · 三队方案", pad, 62);
   g.fillStyle = "#8b98a8"; g.font = "14px 'Microsoft YaHei',sans-serif";
-  g.fillText("第 " + S.round + " 轮 · " + new Date().toLocaleString("zh-CN"), pad, 88);
+  g.fillText("第 " + Math.min(S.round, 7) + " 轮 · " + new Date().toLocaleString("zh-CN"), pad, 88);
   g.fillStyle = "#2a323d"; g.fillRect(pad, 108, W - pad * 2, 1);
-
   let y = 132;
   teams.forEach((t, i) => {
     const sk = t.flatMap((n) => asg[n] || []);
     const sc = scoreTeam(t, sk);
     g.fillStyle = sc.total >= 75 ? "#4ec9a5" : sc.total >= 60 ? "#e8b04b" : "#f0883e";
     g.font = "bold 19px 'Microsoft YaHei',sans-serif";
-    g.fillText("队伍 " + (i + 1) + "　" + (sc.n ? sc.total + " 分" : "空"), pad, y + 20);
+    g.fillText(`队伍 ${i + 1}　${sc.n ? sc.total + " 分" : "空"}`, pad, y + 20);
     y += 40;
     t.forEach((n, si) => {
       const h = HERO[n] || {};
-      g.fillStyle = "#8b98a8"; g.font = "13px 'Microsoft YaHei',sans-serif";
-      g.fillText(si === 0 ? "主将" : "副将", pad, y + 18);
-      g.fillStyle = "#e6edf3"; g.font = "bold 17px 'Microsoft YaHei',sans-serif";
-      g.fillText(n, pad + 52, y + 18);
-      g.fillStyle = "#e8b04b"; g.font = "13px 'Microsoft YaHei',sans-serif";
-      g.fillText((h.troop || "") + " " + (h.camp || ""), pad + 200, y + 18);
-      g.fillStyle = "#9aa7b8";
-      g.fillText((asg[n] || []).join(" / ") || "—", pad + 300, y + 18);
+      g.fillStyle = "#8b98a8"; g.font = "13px 'Microsoft YaHei',sans-serif"; g.fillText(si === 0 ? "主将" : "副将", pad, y + 18);
+      g.fillStyle = "#e6edf3"; g.font = "bold 17px 'Microsoft YaHei',sans-serif"; g.fillText(n, pad + 52, y + 18);
+      g.fillStyle = "#e8b04b"; g.font = "13px 'Microsoft YaHei',sans-serif"; g.fillText((h.troop || "") + " " + (h.camp || ""), pad + 200, y + 18);
+      g.fillStyle = "#9aa7b8"; g.font = "13px 'Microsoft YaHei',sans-serif"; g.fillText((asg[n] || []).join(" / ") || "—", pad + 300, y + 18);
       y += rowH;
     });
     y += 18;
   });
-
   g.fillStyle = "#5f6b7a"; g.font = "13px 'Microsoft YaHei',sans-serif";
-  g.fillText("数据：演武参谋公开库（S18）· 评分为规则粗排，非胜率", pad, H - 24);
-
-  c.toBlob((b) => {
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(b);
-    a.download = "yanwu-teams-" + new Date().toISOString().slice(0, 10) + ".png";
-    a.click();
-    setTimeout(() => URL.revokeObjectURL(a.href), 3000);
-  }, "image/png");
+  g.fillText("数据：演武参谋公开库（S18）· 规则粗排，非胜率", pad, H - 24);
+  c.toBlob((b) => { const a = document.createElement("a"); a.href = URL.createObjectURL(b); a.download = "yanwu-" + new Date().toISOString().slice(0, 10) + ".png"; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 3000); }, "image/png");
 }
 
-/* ================= 库页 ================= */
+/* ---------- 库 ---------- */
 function renderHeroes() {
   const q = $("#hQ").value.trim(), camp = $("#hCamp").value, troop = $("#hTroop").value, season = $("#hSeason").value;
   const rows = DB.heroes.filter((h) => {
@@ -576,9 +557,8 @@ function renderHeroes() {
   $("#hCount").textContent = `显示 ${rows.length} / ${DB.heroes.length}`;
   $("#hBody").innerHTML = rows.map((h) => {
     const s = h.growth || {};
-    return `<tr><td><b>${h.name}</b></td><td><span class="camp ${h.camp}">${h.camp}</span></td>
-      <td>${h.troop}</td><td>${h.skill || "—"}</td>
-      <td class="kv">${s.wu} / ${s.zhi} / ${s.tong} / ${s.xian}</td><td class="kv">S${h.season}</td></tr>`;
+    return `<tr><td><b>${h.name}</b></td><td><span class="camp ${h.camp}">${h.camp}</span></td><td>${h.troop}</td>
+      <td>${h.skill || "—"}</td><td class="kv">${s.wu} / ${s.zhi} / ${s.tong} / ${s.xian}</td><td class="kv">S${h.season}</td></tr>`;
   }).join("");
 }
 function renderSkills() {
@@ -590,13 +570,12 @@ function renderSkills() {
     return true;
   });
   $("#sCount").textContent = `显示 ${rows.length} / ${DB.skills.length}`;
-  $("#sBody").innerHTML = rows.map((s) => `<tr><td><b>${s.name}</b></td><td>${s.type}</td>
-    <td>${s.quality}</td><td>${s.rate != null ? s.rate + "%" : "—"}</td>
-    <td class="kv">${s.desc || ""}</td></tr>`).join("");
+  $("#sBody").innerHTML = rows.map((s) => `<tr><td><b>${s.name}</b></td><td>${s.type}</td><td>${s.quality}</td>
+    <td>${s.rate != null ? s.rate + "%" : "—"}</td><td class="kv">${s.desc || ""}</td></tr>`).join("");
 }
 
-/* ================= 初始化 ================= */
-function fillSeasonSelects() {
+/* ---------- 初始化 ---------- */
+function fillSeasons() {
   const hs = [...new Set(DB.heroes.map((h) => h.season))].sort((a, b) => b - a);
   const ss = [...new Set(DB.skills.map((s) => s.season))].sort((a, b) => b - a);
   $("#hSeason").innerHTML = '<option value="">全部赛季</option>' + hs.map((n) => `<option value="${n}">S${n}</option>`).join("");
@@ -605,12 +584,12 @@ function fillSeasonSelects() {
 
 function renderAll() {
   renderInitial();
-  renderOffers();
+  renderRound();
   renderTeams();
-  $("#roundCard").style.display = S.rosterHeroes.length || S.round > 1 ? "" : "none";
-  $("#roundNo").textContent = S.round;
-  $("#hdrState").textContent = `S${S.season} · 第 ${S.round} 轮 · 武将 ${S.rosterHeroes.length}/9`;
-  $("#dataStat").textContent = `武将 ${DB.heroes.length} 位 · 战法 ${DB.skills.length} 个 · 缘分 ${Object.keys(BONDS).length} 组`;
+  const hs = currentHeroes();
+  $("#hdrState").textContent = `S${S.season} · 第 ${Math.min(S.round, 7)}/7 轮 · 武将 ${hs.length}/10 · 战法 ${currentSkills().length}/20`;
+  $("#dataStat").textContent = `武将 ${DB.heroes.length} · 战法 ${DB.skills.length} · 缘分 ${Object.keys(BONDS).length}`;
+  $("#roundTip").textContent = S.round > 6 ? "7 轮已过，可去「三队排布」收尾" : "";
 }
 
 document.querySelectorAll("nav button").forEach((b) => {
@@ -624,39 +603,26 @@ document.querySelectorAll("nav button").forEach((b) => {
   };
 });
 
-$("#btnLoadPreset").onclick = () => {
-  S.initialHeroes = [...PRESET.heroes];
-  S.initialSkills = [...PRESET.skills];
-  save(); renderInitial();
-};
-$("#btnAddHero").onclick = () => {
-  const n = prompt("输入武将名（可用库里任意一个）");
-  if (n && HERO[n]) { S.initialHeroes.push(n); save(); renderInitial(); }
-  else if (n) alert("库里没有这个武将");
-};
-$("#btnAddSkill").onclick = () => {
-  const n = prompt("输入战法名");
-  if (n && SKILL[n]) { S.initialSkills.push(n); save(); renderInitial(); }
-  else if (n) alert("库里没有这个战法");
-};
-$("#btnStart").onclick = () => {
-  S.rosterHeroes = [...S.initialHeroes];
-  S.rosterSkills = [...S.initialSkills];
-  S.round = 1; S.picked = [];
-  rebuildTeams(); save(); renderAll();
-};
+$("#btnLoadPreset").onclick = () => { S.initialHeroes = [...PRESET.heroes]; S.initialSkills = [...PRESET.skills]; save(); renderAll(); };
+$("#btnAddHero").onclick = () => { const n = prompt("武将名"); if (n && HERO[n]) { S.initialHeroes.push(n); save(); renderAll(); } else if (n) alert("库里没有"); };
+$("#btnAddSkill").onclick = () => { const n = prompt("战法名"); if (n && SKILL[n]) { S.initialSkills.push(n); save(); renderAll(); } else if (n) alert("库里没有"); };
+$("#btnStart").onclick = () => { S.heroes = []; S.skills = []; S.round = 1; S.picked = []; OFFERS = [["", "", ""], ["", "", ""], ["", "", ""]]; save(); renderAll(); };
 $("#btnAnalyze").onclick = analyze;
-$("#btnSkip").onclick = () => { S.round++; save(); renderAll(); };
-$("#btnAuto").onclick = () => { rebuildTeams(); renderTeams(); };
+$("#btnSkip").onclick = () => { S.round = Math.min(S.round + 1, 8); save(); renderAll(); };
+$("#btnAuto").onclick = renderTeams;
 $("#btnImg").onclick = exportImage;
-$("#btnReset").onclick = () => { if (confirm("重新开始？当前进度会清空。")) { S = freshState(); save(); renderAll(); } };
+$("#btnReset").onclick = () => { if (confirm("重新开始？")) { S = fresh(); save(); renderAll(); } };
+$("#btnSupport").onclick = () => {
+  if (S.support.hero && !currentHeroes().includes(S.support.hero)) S.heroes.push(S.support.hero);
+  S.support.skills.filter(Boolean).forEach((n) => { if (!currentSkills().includes(n)) S.skills.push(n); });
+  save(); renderAll();
+  alert("支援已加入仓库");
+};
 
-$("#hQ").oninput = renderHeroes; $("#hCamp").onchange = renderHeroes;
-$("#hTroop").onchange = renderHeroes; $("#hSeason").onchange = renderHeroes;
+$("#hQ").oninput = renderHeroes; $("#hCamp").onchange = renderHeroes; $("#hTroop").onchange = renderHeroes; $("#hSeason").onchange = renderHeroes;
 $("#sQ").oninput = renderSkills; $("#sType").onchange = renderSkills; $("#sSeason").onchange = renderSkills;
 
-fillSeasonSelects();
-if (!S.teams || !S.teams.length) S.teams = autoTeams(S.rosterHeroes || []);
+fillSeasons();
 renderAll();
 </script>
 </body>
