@@ -264,13 +264,33 @@ function scoreTeam(heroes, skills) {
   return { total, parts: { attr, skill, comp, troop, camp }, n: hs.length, types: [...types] };
 }
 
-/* 把武将按强度排序后分三队（多出来的进替补） */
-function autoTeams(heroes) {
-  const sorted = [...new Set(heroes)].filter((n) => HERO[n]).sort((a, b) => heroPower(HERO[b]) - heroPower(HERO[a]));
-  const groups = [[], [], []];
-  sorted.forEach((n, i) => { groups[i % 3].push(n); });
-  // 同兵种微调：把某队换成同兵种优先
-  return groups.map((g) => g.slice(0, 3));
+/* 逐队求最优三人：先把最强的三人组配成一队，再从剩下的人里选下一队 */
+function bestTrio(pool, skills) {
+  let best = null;
+  for (let i = 0; i < pool.length - 2; i++)
+    for (let j = i + 1; j < pool.length - 1; j++)
+      for (let k = j + 1; k < pool.length; k++) {
+        const trio = [pool[i], pool[j], pool[k]];
+        const asg = assignSkills(trio, skills);
+        const sc = scoreTeam(trio, trio.flatMap((n) => asg[n] || []));
+        if (sc.n < 3) continue;
+        if (!best || sc.total > best.score) best = { trio, score: sc.total };
+      }
+  return best;
+}
+
+function autoTeams(heroes, skills) {
+  let pool = [...new Set(heroes)].filter((n) => HERO[n]);
+  const teams = [];
+  for (let t = 0; t < 3; t++) {
+    if (!pool.length) { teams.push([]); continue; }
+    if (pool.length < 3) { teams.push(pool.slice()); pool = []; continue; }
+    const b = bestTrio(pool, skills && skills.length ? skills : currentSkills());
+    if (!b) { teams.push([]); continue; }
+    teams.push(b.trio);
+    pool = pool.filter((n) => !b.trio.includes(n));
+  }
+  return teams;
 }
 
 function assignSkills(heroes, pool) {
@@ -294,7 +314,7 @@ function assignSkills(heroes, pool) {
 }
 
 function totalScore(heroes, skills) {
-  const teams = autoTeams(heroes);
+  const teams = autoTeams(heroes, skills);
   return Math.round(teams.reduce((sum, t) => {
     const asg = assignSkills(t, skills);
     return sum + scoreTeam(t, t.flatMap((n) => asg[n] || [])).total;
@@ -475,7 +495,7 @@ function take(i) {
 /* ---------- 三队 ---------- */
 function renderTeams() {
   const hs = currentHeroes();
-  const teams = autoTeams(hs);
+  const teams = autoTeams(hs, currentSkills());
   const asg = assignSkills(teams.flat(), currentSkills());
   $("#teamsCard").style.display = hs.length ? "" : "none";
   $("#poolCard").style.display = hs.length ? "" : "none";
@@ -507,13 +527,14 @@ function renderTeams() {
 
   const b = activeBonds(hs);
   $("#bondsBox").innerHTML = b.length ? `<div class="msg ok">缘分：${b.map((x) => "「" + x.name + "」" + (x.content || "")).join("<br>")}</div>` : "";
-  $("#teamsInfo").textContent = `上阵 ${teams.flat().length} 人`;
+  const used = teams.flat(); const bench = hs.filter((n) => !used.includes(n));
+  $("#teamsInfo").textContent = `上阵 ${used.length} 人` + (bench.length ? ` · 替补：${bench.join("、")}` : "");
 }
 
 /* ---------- 图片 ---------- */
 function exportImage() {
   const W = 1240, pad = 46, rowH = 60;
-  const teams = autoTeams(currentHeroes());
+  const teams = autoTeams(currentHeroes(), currentSkills());
   const asg = assignSkills(teams.flat(), currentSkills());
   let H = 150 + 3 * (52 + rowH * 3 + 26) + 60;
   const c = document.createElement("canvas"); c.width = W; c.height = H;
