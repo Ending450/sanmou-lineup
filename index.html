@@ -577,5 +577,109 @@ $("#sQ").oninput = renderSkills; $("#sType").onchange = renderSkills; $("#sSeaso
   renderAll();
 })();
 </script>
+<script>
+/* ===== 覆盖：三组候选改为 0~100 评分 + 分项 + 理由 ===== */
+(function () {
+  const $$ = (s) => document.querySelector(s);
+
+  function pickScore(type, cards) {
+    const parts = {};
+    const reasons = [];
+    if (type === "hero") {
+      const hs = cards.filter((n) => HERO[n]);
+      if (!hs.length) return { total: 0, parts, reasons: ["本组没有有效武将"] };
+      const avg = hs.reduce((a, n) => a + heroPower(HERO[n]), 0) / hs.length;
+      parts["属性"] = Math.round(Math.max(0, Math.min(100, ((avg - 450) / 340) * 100)));
+
+      const troops = countBy(hs, (n) => (HERO[n] || {}).troop);
+      const tMax = maxSame(troops);
+      parts["兵种"] = tMax >= 3 ? 100 : tMax === 2 ? 72 : 45;
+      if (tMax >= 3) reasons.push(`本组 3 人同为 ${Object.keys(troops).find((k) => troops[k] === 3)}兵，直接凑满同兵种增益`);
+      else if (tMax === 2) {
+        const t = Object.keys(troops).find((k) => troops[k] === 2);
+        reasons.push(`本组 2 人同为 ${t}兵，再补 1 个就满 3`);
+      }
+
+      const camps = countBy(hs, (n) => (HERO[n] || {}).camp);
+      const cMax = maxSame(camps);
+      parts["阵营"] = cMax >= 3 ? 100 : cMax === 2 ? 70 : 38;
+      if (cMax >= 3) reasons.push(`本组 3 人同属 ${Object.keys(camps).find((k) => camps[k] === 3)}，阵营加成直接拉满 +10%`);
+      else if (cMax === 2) reasons.push(`2 人同阵营（+5%），还差 1 个`);
+      else reasons.push("三人阵营全不同，吃不到阵营加成");
+
+      const bonds = activeBonds(hs);
+      parts["缘分"] = bonds.length ? 100 : 0;
+      if (bonds.length) reasons.push(`本组可直接激活缘分「${bonds.map((b) => b.name).join("、")}」`);
+
+      const roster = [...S.initialHeroes, ...S.heroes];
+      let sync = 0;
+      hs.forEach((n) => {
+        const h = HERO[n];
+        roster.forEach((m) => {
+          const g = HERO[m];
+          if (!g) return;
+          if (h.camp === g.camp) sync = Math.max(sync, 70);
+          if (h.troop === g.troop) sync = Math.max(sync, 85);
+        });
+      });
+      parts["协同"] = sync;
+      if (sync >= 85) reasons.push("兵种和现有仓库能接上");
+      else if (sync >= 70) reasons.push("阵营能和现有仓库接上");
+      else reasons.push("和现在的 4 个初始将不太搭");
+
+      const total = Math.round(parts["属性"] * .42 + parts["兵种"] * .20 + parts["阵营"] * .20 + parts["缘分"] * .13 + parts["协同"] * .05);
+      return { total, parts, reasons, extra: `平均属性 ${Math.round(avg)}` };
+    }
+
+    // 战法组
+    const ss = cards.filter((n) => SKILL[n]);
+    if (!ss.length) return { total: 0, parts, reasons: ["本组没有有效战法"] };
+    const qs = ss.map((n) => qScore((SKILL[n] || {}).quality));
+    parts["品质"] = Math.round(qs.reduce((a, b) => a + b, 0) / qs.length);
+    const types = [...new Set(ss.map((n) => (SKILL[n] || {}).type).filter(Boolean))];
+    parts["类型"] = types.length >= 3 ? 95 : types.length === 2 ? 72 : 45;
+    reasons.push(`类型：${types.join(" / ") || "—"}`);
+    reasons.push(`品质：${ss.map((n) => (SKILL[n] || {}).quality).join(" / ")}`);
+
+    const owned = [...S.initialSkills, ...S.skills];
+    const ownedTypes = new Set(owned.map((n) => (SKILL[n] || {}).type));
+    const newType = types.filter((t) => !ownedTypes.has(t));
+    parts["补位"] = newType.length ? 100 : 45;
+    if (newType.length) reasons.push(`补上了你现在没有的 ${newType.join("/")} 类战法`);
+    else reasons.push("类型和现有战法重复，边际收益低");
+
+    const total = Math.round(parts["品质"] * .55 + parts["类型"] * .22 + parts["补位"] * .23);
+    return { total, parts, reasons };
+  }
+
+  function analyze2() {
+    const type = PLAN[Math.min(S.round - 1, 6)];
+    const res = OFFERS.map((g, i) => ({ i, ...pickScore(type, g.filter(Boolean)) }));
+    const best = res.reduce((a, b) => (b.total > a.total ? b : a), res[0]);
+
+    const bar = (p) => Object.entries(p).map(([k, v]) =>
+      `<span class="tag" style="margin-right:6px">${k} ${v}</span>`).join("");
+
+    $$("#analyzeBox").innerHTML =
+      `<div class="msg ok">推荐 <b>第 ${best.i + 1} 组</b>：<b style="font-size:15px">${best.total} 分</b>（其余 ${res.filter((r) => r !== best).map((r) => `${r.total}`).join(" / ")} 分）</div>`
+      + res.map((r) => `
+        <div class="msg ${r.i === best.i ? "ok" : "warn"}">
+          <div style="display:flex;justify-content:space-between;align-items:center">
+            <b>第 ${r.i + 1} 组</b>
+            <b style="font-size:15px">${r.total} 分</b>
+          </div>
+          <div style="margin:6px 0">${bar(r.parts)}${r.extra ? `<span class="kv">${r.extra}</span>` : ""}</div>
+          <div class="kv">${r.reasons.map((x) => "· " + x).join("<br>")}</div>
+          <div style="margin-top:8px"><button class="act" data-take2="${r.i}">采纳这组</button></div>
+        </div>`).join("");
+
+    $$("#analyzeBox").querySelectorAll("[data-take2]").forEach((b) => b.onclick = () => take(+b.dataset.take2));
+    document.querySelectorAll(".offer").forEach((el, i) => el.classList.toggle("best", i === best.i));
+  }
+
+  const btn = document.querySelector("#btnAnalyze");
+  if (btn) btn.onclick = analyze2;
+})();
+</script>
 </body>
 </html>
