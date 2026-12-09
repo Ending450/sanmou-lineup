@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>三谋配将台 · 阵容管理</title>
+<style>
+:root{
+  --bg:#0f1115; --panel:#161a21; --panel2:#1c222b; --line:#2a323d;
+  --fg:#e6edf3; --muted:#8b98a8; --accent:#e8b04b; --ok:#4ec9a5; --warn:#f0883e; --bad:#f85149;
+  --wei:#4a7fd4; --shu:#4caf6d; --wu:#c85a5a; --qun:#8a6fc4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:16px;padding:14px 20px;background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:10;flex-wrap:wrap}
+h1{font-size:17px;margin:0;letter-spacing:.5px}
+h1 span{color:var(--accent)}
+.sub{color:var(--muted);font-size:12px}
+nav{display:flex;gap:6px;margin-left:auto}
+nav button{background:transparent;border:1px solid var(--line);color:var(--muted);padding:6px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+nav button.on{background:var(--accent);border-color:var(--accent);color:#161a21;font-weight:700}
+main{padding:18px 20px 60px;max-width:1400px;margin:0 auto}
+section{display:none} section.on{display:block}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+input[type=text],select{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:7px 10px;border-radius:6px;font-size:13px;outline:none}
+input[type=text]:focus,select:focus{border-color:var(--accent)}
+input[type=text]{min-width:180px}
+button.act{background:var(--panel2);border:1px solid var(--line);color:var(--fg);padding:7px 14px;border-radius:6px;cursor:pointer;font-size:13px}
+button.act:hover{border-color:var(--accent);color:var(--accent)}
+button.primary{background:var(--accent);border-color:var(--accent);color:#161a21;font-weight:700}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{color:var(--muted);font-weight:500;font-size:12px;position:sticky;top:57px;background:var(--panel);z-index:5}
+tbody tr:hover{background:#1a2028}
+.camp{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;color:#fff}
+.camp.魏{background:var(--wei)} .camp.蜀{background:var(--shu)} .camp.吴{background:var(--wu)} .camp.群{background:var(--qun)}
+.tag{display:inline-block;padding:1px 7px;border-radius:4px;font-size:12px;background:var(--panel2);border:1px solid var(--line);color:var(--muted)}
+.tag.todo{color:var(--warn);border-color:#4a3a22}
+.teams{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+@media(max-width:1100px){.teams{grid-template-columns:1fr}}
+.team{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.team h3{margin:0 0 10px;font-size:14px;display:flex;gap:8px;align-items:center}
+.team h3 input{flex:1;font-size:13px;padding:4px 8px}
+.slot{background:var(--panel2);border:1px solid var(--line);border-radius:8px;padding:9px;margin-bottom:9px}
+.slot.main{border-color:#4a3a22;background:#1e1a13}
+.slot-head{display:flex;gap:6px;align-items:center;margin-bottom:6px}
+.slot-head b{font-size:12px;color:var(--accent);width:34px}
+.slot-head select{flex:1}
+.slot-row{display:flex;gap:6px;margin-top:6px}
+.slot-row select{flex:1;font-size:12px;padding:5px 7px}
+.hint{color:var(--muted);font-size:12px;margin-top:8px}
+.warnbox{background:#2a1c12;border:1px solid #6b4423;color:#f0b27a;padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px}
+.okbox{background:#122a22;border:1px solid #2d6b55;color:#7ee0bd;padding:10px 12px;border-radius:8px;font-size:13px;margin-bottom:14px}
+textarea{width:100%;height:340px;background:#0b0e12;color:#cfd8e3;border:1px solid var(--line);border-radius:8px;padding:12px;font:12px/1.5 Consolas,monospace}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;z-index:50}
+.modal.on{display:flex}
+.modal .box{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px;width:min(900px,92vw)}
+.modal h2{margin:0 0 6px;font-size:15px}
+footer{color:var(--muted);font-size:12px;padding:24px 20px;text-align:center;border-top:1px solid var(--line);margin-top:30px}
+.kv{color:var(--muted);font-size:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>三谋<span>配将台</span></h1>
+  <span class="sub">阵容管理 · 冲突校验 · 本地保存</span>
+  <nav>
+    <button class="on" data-tab="build">配将台</button>
+    <button data-tab="heroes">武将库</button>
+    <button data-tab="skills">战法库</button>
+    <button data-tab="data">数据</button>
+  </nav>
+</header>
+
+<main>
+  <!-- ============ 配将台 ============ -->
+  <section id="build" class="on">
+    <div class="bar">
+      <button class="act primary" id="btnSave">保存方案</button>
+      <button class="act" id="btnExport">导出方案 JSON</button>
+      <button class="act" id="btnImportFile">导入方案</button>
+      <button class="act" id="btnCopy">复制成文本</button>
+      <button class="act" id="btnClear">清空</button>
+      <span class="kv" id="saveInfo"></span>
+    </div>
+    <div id="issues"></div>
+    <div class="teams" id="teams"></div>
+    <p class="hint">
+      规则提示：同一武将不能出现在两支队伍；同一战法在同一队内不可重复（跨队重复只做提醒）。
+      数据不全时先点「数据」页补，或导入 JSON。
+    </p>
+  </section>
+
+  <!-- ============ 武将库 ============ -->
+  <section id="heroes">
+    <div class="bar">
+      <input type="text" id="hQ" placeholder="搜索武将名 / 自带战法">
+      <select id="hCamp"><option value="">全部阵营</option><option>魏</option><option>蜀</option><option>吴</option><option>群</option></select>
+      <select id="hTroop"><option value="">全部兵种</option><option>骑</option><option>盾</option><option>弓</option><option>枪</option><option>射</option><option>器</option></select>
+      <span class="kv" id="hCount"></span>
+    </div>
+    <table>
+      <thead><tr><th>武将</th><th>阵营</th><th>兵种</th><th>定位</th><th>自带战法</th><th>成长（武/智/统/先）</th><th>备注</th></tr></thead>
+      <tbody id="hBody"></tbody>
+    </table>
+  </section>
+
+  <!-- ============ 战法库 ============ -->
+  <section id="skills">
+    <div class="bar">
+      <input type="text" id="sQ" placeholder="搜索战法名 / 效果">
+      <select id="sType"><option value="">全部类型</option><option>主动</option><option>被动</option><option>指挥</option><option>追击</option><option>阵法</option></select>
+      <span class="kv" id="sCount"></span>
+    </div>
+    <table>
+      <thead><tr><th>战法</th><th>类型</th><th>品质</th><th>目标</th><th>发动机率</th><th>效果</th></tr></thead>
+      <tbody id="sBody"></tbody>
+    </table>
+  </section>
+
+  <!-- ============ 数据 ============ -->
+  <section id="data">
+    <div class="bar">
+      <button class="act primary" id="btnEditData">编辑数据 JSON</button>
+      <button class="act" id="btnExportData">导出数据</button>
+      <button class="act" id="btnResetData">恢复初始数据</button>
+    </div>
+    <div class="warnbox">
+      <b>数据说明：</b>初始数据里只有 <b>5 位武将</b>是照公开图鉴核对过的（诸葛亮 / 郭嘉 / 孙权 / 黄月英 / 典韦），
+      其余武将只填了名字和阵营（三国人物阵营无争议），<b>兵种、定位、成长、战法都留空标「待补全」</b>——
+      我不想编数字骗你。你可以点「编辑数据 JSON」自己补，或者把别人整理好的表贴进来。
+    </div>
+    <p class="hint">
+      JSON 结构：<code>{"heroes":[{name,camp,troop,role,skill,growth:{wu,zhi,tong,xian},note}],"skills":[{name,type,quality,target,rate,desc}]}</code>
+    </p>
+    <div class="kv" id="dataStat"></div>
+  </section>
+</main>
+
+<footer>三谋配将台 · 纯本地单文件工具，数据只存在你浏览器里（localStorage）· 与游戏官方无关</footer>
+
+<div class="modal" id="modal">
+  <div class="box">
+    <h2 id="mTitle">编辑数据</h2>
+    <p class="kv" id="mTip"></p>
+    <textarea id="mText"></textarea>
+    <div class="bar" style="margin-top:12px">
+      <button class="act primary" id="mOk">确定</button>
+      <button class="act" id="mCancel">取消</button>
+      <span class="kv" id="mErr" style="color:var(--bad)"></span>
+    </div>
+  </div>
+</div>
+
+<input type="file" id="fileInput" accept=".json,application/json" style="display:none">
+
+<script>
+/* ---------------- 初始数据 ---------------- */
+const SEED = {
+  heroes: [
+    {name:"诸葛亮", camp:"蜀", troop:"弓", role:"输出", skill:"草船借箭",
+     growth:{wu:0.52,zhi:3.00,tong:2.30,xian:0.75},
+     note:"韬略《出师表》：奇数回合攻心+6%，偶数回合受到治疗+9%"},
+    {name:"郭嘉", camp:"魏", troop:"弓", role:"输出", skill:"算无遗策",
+     growth:{wu:0.21,zhi:2.74,tong:1.70,xian:0.90},
+     note:"韬略《十胜论》上下卷：缴械 / 治疗"},
+    {name:"孙权", camp:"吴", troop:"枪", role:"辅助", skill:"虎踞江东",
+     growth:{wu:1.91,zhi:2.08,tong:2.09,xian:1.21},
+     note:"韬略《东观汉记》：武力全队最高则伤害+10%"},
+    {name:"黄月英", camp:"蜀", troop:"射", role:"输出", skill:"纵马横枪",
+     growth:{wu:0.33,zhi:2.28,tong:1.52,xian:1.20},
+     note:"韬略《机关术》：统率最高友军50%概率嘲讽全体"},
+    {name:"典韦", camp:"魏", troop:"枪", role:"坦克", skill:"古之恶来",
+     growth:{wu:2.50,zhi:0.37,tong:1.75,xian:0.81},
+     note:"韬略《折武》/《御战》：武力+15、反击伤害提升"},
+
+    /* 仅名字+阵营，其余待补全（不编数据） */
+    {name:"曹操",camp:"魏",todo:1},{name:"刘备",camp:"蜀",todo:1},{name:"关羽",camp:"蜀",todo:1},
+    {name:"张飞",camp:"蜀",todo:1},{name:"赵云",camp:"蜀",todo:1},{name:"马超",camp:"蜀",todo:1},
+    {name:"黄忠",camp:"蜀",todo:1},{name:"魏延",camp:"蜀",todo:1},{name:"庞统",camp:"蜀",todo:1},
+    {name:"徐庶",camp:"蜀",todo:1},{name:"法正",camp:"蜀",todo:1},{name:"姜维",camp:"蜀",todo:1},
+    {name:"司马懿",camp:"魏",todo:1},{name:"张辽",camp:"魏",todo:1},{name:"夏侯惇",camp:"魏",todo:1},
+    {name:"荀彧",camp:"魏",todo:1},{name:"曹仁",camp:"魏",todo:1},{name:"许褚",camp:"魏",todo:1},
+    {name:"夏侯渊",camp:"魏",todo:1},{name:"张郃",camp:"魏",todo:1},{name:"贾诩",camp:"魏",todo:1},
+    {name:"周瑜",camp:"吴",todo:1},{name:"陆逊",camp:"吴",todo:1},{name:"甘宁",camp:"吴",todo:1},
+    {name:"吕蒙",camp:"吴",todo:1},{name:"太史慈",camp:"吴",todo:1},{name:"孙尚香",camp:"吴",todo:1},
+    {name:"大乔",camp:"吴",todo:1},{name:"小乔",camp:"吴",todo:1},{name:"孙策",camp:"吴",todo:1},
+    {name:"吕布",camp:"群",todo:1},{name:"貂蝉",camp:"群",todo:1},{name:"张角",camp:"群",todo:1},
+    {name:"华佗",camp:"群",todo:1},{name:"董卓",camp:"群",todo:1},{name:"袁绍",camp:"群",todo:1},
+    {name:"公孙瓒",camp:"群",todo:1},{name:"袁术",camp:"群",todo:1}
+  ],
+  skills: [
+    {name:"草船借箭", type:"指挥", quality:"S", target:"自身", rate:100,
+     desc:"自身攻心+13.2%~24%；造成/受到伤害时50%概率对敌军随机单体造成44%~80%谋略伤害，每回合至多5次"},
+    {name:"算无遗策", type:"指挥", quality:"S", target:"敌军群体", rate:100,
+     desc:"战斗开始提升自身及智力最高友军4.4%~8%主动战法发动率；双方每次发动主动战法后80%概率发动遗计：对随机两人造成33%~60%谋略伤害，每回合至多5次"},
+    {name:"虎踞江东", type:"指挥", quality:"S", target:"我军群体", rate:100,
+     desc:"每携带一个追击战法，我军全体+16.5%~30%连击；每携带一个主动战法，我军全体+4.4%~8%主动战法发动率"},
+    {name:"纵马横枪", type:"指挥", quality:"S", target:"我军群体", rate:100,
+     desc:"奇数回合提升我军全体13.7%~15%伤害（受智力影响）；偶数回合恢复我军全体兵力（治疗率121%~132%）"},
+    {name:"古之恶来", type:"被动", quality:"S", target:"自身", rate:100,
+     desc:"自身反击率+33%~60%；受到伤害后提升自身11%~20%反击伤害与11~20点统率，持续2回合，至多叠5次"}
+  ]
+};
+
+/* ---------------- 状态 ---------------- */
+const LS_DB = "sanmou_db_v1", LS_LINEUP = "sanmou_lineups_v1";
+let DB = load(LS_DB) || SEED;
+let LINEUPS = load(LS_LINEUP) || defaultLineups();
+
+function defaultLineups(){
+  return [0,1,2].map(i=>({name:"队伍 "+(i+1), slots:[
+    {hero:"",troop:"",skills:["",""]},
+    {hero:"",troop:"",skills:["",""]},
+    {hero:"",troop:"",skills:["",""]}
+  ]}));
+}
+function load(k){ try{ const s=localStorage.getItem(k); return s?JSON.parse(s):null }catch(e){ return null } }
+function save(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){ alert("保存失败："+e.message) } }
+
+/* ---------------- 工具 ---------------- */
+const $ = s=>document.querySelector(s);
+const heroMap = ()=> Object.fromEntries(DB.heroes.map(h=>[h.name,h]));
+const skillNames = ()=> DB.skills.map(s=>s.name);
+
+/* ---------------- 标签页 ---------------- */
+document.querySelectorAll("nav button").forEach(b=>{
+  b.onclick=()=>{
+    document.querySelectorAll("nav button").forEach(x=>x.classList.remove("on"));
+    b.classList.add("on");
+    document.querySelectorAll("section").forEach(s=>s.classList.remove("on"));
+    $("#"+b.dataset.tab).classList.add("on");
+    if(b.dataset.tab==="heroes") renderHeroes();
+    if(b.dataset.tab==="skills") renderSkills();
+    if(b.dataset.tab==="data") renderDataStat();
+  };
+});
+
+/* ---------------- 武将库 ---------------- */
+function renderHeroes(){
+  const q=$("#hQ").value.trim(), camp=$("#hCamp").value, troop=$("#hTroop").value;
+  const rows = DB.heroes.filter(h=>{
+    if(camp && h.camp!==camp) return false;
+    if(troop && h.troop!==troop) return false;
+    if(q && !(h.name.includes(q) || (h.skill||"").includes(q))) return false;
+    return true;
+  });
+  $("#hCount").textContent = `显示 ${rows.length} / ${DB.heroes.length} 位`;
+  $("#hBody").innerHTML = rows.map(h=>{
+    const g=h.growth;
+    const growthTxt = g ? `${g.wu} / ${g.zhi} / ${g.tong} / ${g.xian}` : "—";
+    return `<tr>
+      <td><b>${h.name}</b></td>
+      <td><span class="camp ${h.camp}">${h.camp}</span></td>
+      <td>${h.troop||'<span class="tag todo">待补</span>'}</td>
+      <td>${h.role||'<span class="tag todo">待补</span>'}</td>
+      <td>${h.skill||'<span class="tag todo">待补</span>'}</td>
+      <td class="kv">${growthTxt}</td>
+      <td class="kv">${h.note||''}</td>
+    </tr>`;
+  }).join("") || `<tr><td colspan="7" class="kv">没有匹配的武将</td></tr>`;
+}
+
+/* ---------------- 战法库 ---------------- */
+function renderSkills(){
+  const q=$("#sQ").value.trim(), t=$("#sType").value;
+  const rows = DB.skills.filter(s=>{
+    if(t && s.type!==t) return false;
+    if(q && !(s.name.includes(q)||(s.desc||"").includes(q))) return false;
+    return true;
+  });
+  $("#sCount").textContent = `显示 ${rows.length} / ${DB.skills.length} 个战法`;
+  $("#sBody").innerHTML = rows.map(s=>`<tr>
+      <td><b>${s.name}</b></td><td>${s.type||"—"}</td><td>${s.quality||"—"}</td>
+      <td>${s.target||"—"}</td><td>${s.rate!=null?s.rate+"%":"—"}</td>
+      <td class="kv">${s.desc||""}</td>
+    </tr>`).join("") || `<tr><td colspan="6" class="kv">没有匹配的战法</td></tr>`;
+}
+
+/* ---------------- 配将台 ---------------- */
+function renderTeams(){
+  const hm = heroMap();
+  const heroOptions = (sel)=> `<option value="">— 选择武将 —</option>` +
+    DB.heroes.map(h=>`<option value="${h.name}" ${h.name===sel?"selected":""}>${h.name}（${h.camp}）</option>`).join("");
+  const skillOptions = (sel)=> `<option value="">— 战法 —</option>` +
+    skillNames().map(n=>`<option ${n===sel?"selected":""}>${n}</option>`).join("");
+  const troopOptions = (sel)=> `<option value="">兵种</option>` +
+    ["骑","盾","弓","枪","射","器"].map(t=>`<option ${t===sel?"selected":""}>${t}</option>`).join("");
+
+  $("#teams").innerHTML = LINEUPS.map((team,ti)=>`
+    <div class="team">
+      <h3><input type="text" value="${team.name}" data-t="${ti}" class="teamName"> </h3>
+      ${team.slots.map((slot,si)=>{
+        const h = hm[slot.hero];
+        const autoTroop = h && h.troop ? h.troop : "";
+        return `<div class="slot ${si===0?'main':''}">
+          <div class="slot-head">
+            <b>${si===0?'主将':'副将'}</b>
+            <select data-t="${ti}" data-s="${si}" class="heroSel">${heroOptions(slot.hero)}</select>
+          </div>
+          <div class="slot-row">
+            <select data-t="${ti}" data-s="${si}" class="troopSel">${troopOptions(slot.troop||autoTroop)}</select>
+            <select data-t="${ti}" data-s="${si}" data-k="0" class="skillSel">${skillOptions(slot.skills[0])}</select>
+            <select data-t="${ti}" data-s="${si}" data-k="1" class="skillSel">${skillOptions(slot.skills[1])}</select>
+          </div>
+          ${h&&h.todo?'<div class="hint">该武将数据待补全</div>':''}
+        </div>`;
+      }).join("")}
+    </div>`).join("");
+
+  document.querySelectorAll(".teamName").forEach(el=>el.onchange=e=>{
+    LINEUPS[+e.target.dataset.t].name = e.target.value; autosave();
+  });
+  document.querySelectorAll(".heroSel").forEach(el=>el.onchange=e=>{
+    LINEUPS[+e.target.dataset.t].slots[+e.target.dataset.s].hero = e.target.value;
+    renderTeams(); validate(); autosave();
+  });
+  document.querySelectorAll(".troopSel").forEach(el=>el.onchange=e=>{
+    LINEUPS[+e.target.dataset.t].slots[+e.target.dataset.s].troop = e.target.value;
+    validate(); autosave();
+  });
+  document.querySelectorAll(".skillSel").forEach(el=>el.onchange=e=>{
+    LINEUPS[+e.target.dataset.t].slots[+e.target.dataset.s].skills[+e.target.dataset.k] = e.target.value;
+    validate(); autosave();
+  });
+  validate();
+}
+
+function validate(){
+  const issues=[], hm=heroMap();
+  const seen={};
+  LINEUPS.forEach((team,ti)=>{
+    team.slots.forEach((slot,si)=>{
+      if(slot.hero){
+        if(seen[slot.hero]!=null) issues.push(`武将「${slot.hero}」同时出现在 ${LINEUPS[seen[slot.hero]].name} 和 ${team.name}`);
+        else seen[slot.hero]=ti;
+      }
+      const used = slot.skills.filter(Boolean);
+      if(new Set(used).size !== used.length && used.length>1) issues.push(`${team.name} 的 ${slot.hero||"空位"} 带了重复战法`);
+    });
+    const teamSkills = team.slots.flatMap(s=>s.skills.filter(Boolean));
+    const dup = teamSkills.filter((n,i)=>teamSkills.indexOf(n)!==i);
+    [...new Set(dup)].forEach(n=>issues.push(`${team.name} 内战法「${n}」重复`));
+  });
+  // 数据缺口提示
+  const picked = LINEUPS.flatMap(t=>t.slots).filter(s=>s.hero);
+  const todoPicked = picked.filter(s=>hm[s.hero]?.todo).length;
+  if(todoPicked) issues.push(`有 ${todoPicked} 个已选武将的数据还待补全（兵种/战法未知）`);
+
+  const uniq=[...new Set(issues)];
+  $("#issues").innerHTML = uniq.length
+    ? `<div class="warnbox"><b>检查到 ${uniq.length} 个问题：</b><br>${uniq.map(s=>"· "+s).join("<br>")}</div>`
+    : `<div class="okbox">✓ 当前阵容没有冲突</div>`;
+}
+function autosave(){ save(LS_LINEUP, LINEUPS); $("#saveInfo").textContent = "已自动保存 " + new Date().toLocaleTimeString(); }
+
+/* ---------------- 按钮 ---------------- */
+$("#btnSave").onclick=()=>{ save(LS_LINEUP,LINEUPS); $("#saveInfo").textContent="已保存 "+new Date().toLocaleTimeString(); };
+$("#btnClear").onclick=()=>{ if(confirm("清空三个队伍？")){ LINEUPS=defaultLineups(); renderTeams(); autosave(); } };
+$("#btnCopy").onclick=()=>{
+  const txt = LINEUPS.map(t=>{
+    const lines = t.slots.map((s,i)=>`  ${i===0?"主":"副"} ${s.hero||"（空）"}${s.troop?" ["+s.troop+"]":""}${s.skills.filter(Boolean).length?"  "+s.skills.filter(Boolean).join(" / "):""}`);
+    return t.name+"\n"+lines.join("\n");
+  }).join("\n\n");
+  navigator.clipboard.writeText(txt).then(()=>$("#saveInfo").textContent="已复制到剪贴板").catch(()=>alert(txt));
+};
+$("#btnExport").onclick=()=>download(JSON.stringify({lineups:LINEUPS},null,2),"sanmou-lineups.json");
+$("#btnImportFile").onclick=()=>{ pickFile(json=>{ if(json.lineups){ LINEUPS=json.lineups; renderTeams(); autosave(); } else alert("文件里没有 lineups 字段"); }); };
+$("#btnExportData").onclick=()=>download(JSON.stringify(DB,null,2),"sanmou-data.json");
+$("#btnEditData").onclick=()=>openModal("编辑数据 JSON","改完点确定会立即生效（只存在本地）", JSON.stringify(DB,null,2), txt=>{
+  const obj=JSON.parse(txt);
+  if(!obj.heroes||!obj.skills) throw new Error("缺 heroes 或 skills");
+  DB=obj; save(LS_DB,DB); renderTeams(); renderDataStat();
+});
+$("#btnResetData").onclick=()=>{ if(confirm("恢复初始数据？你自己补的内容会丢。")){ DB=JSON.parse(JSON.stringify(SEED)); save(LS_DB,DB); renderTeams(); renderDataStat(); } };
+
+$("#hQ").oninput=renderHeroes; $("#hCamp").onchange=renderHeroes; $("#hTroop").onchange=renderHeroes;
+$("#sQ").oninput=renderSkills; $("#sType").onchange=renderSkills;
+
+/* ---------------- 文件与弹窗 ---------------- */
+function download(text,name){
+  const a=document.createElement("a");
+  a.href=URL.createObjectURL(new Blob([text],{type:"application/json"}));
+  a.download=name; a.click(); URL.revokeObjectURL(a.href);
+}
+let fileCb=null;
+function pickFile(cb){ fileCb=cb; $("#fileInput").click(); }
+$("#fileInput").onchange=e=>{
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ fileCb(JSON.parse(r.result)) }catch(err){ alert("JSON 解析失败："+err.message) } };
+  r.readAsText(f); e.target.value="";
+};
+function openModal(title,tip,text,onOk){
+  $("#mTitle").textContent=title; $("#mTip").textContent=tip; $("#mText").value=text; $("#mErr").textContent="";
+  $("#modal").classList.add("on");
+  $("#mOk").onclick=()=>{ try{ onOk($("#mText").value); $("#modal").classList.remove("on"); }catch(err){ $("#mErr").textContent=err.message; } };
+  $("#mCancel").onclick=()=>$("#modal").classList.remove("on");
+}
+
+/* ---------------- 数据页 ---------------- */
+function renderDataStat(){
+  const filled = DB.heroes.filter(h=>!h.todo).length;
+  $("#dataStat").innerHTML = `武将 ${DB.heroes.length} 位（已补全 ${filled} / 待补全 ${DB.heroes.length-filled}）· 战法 ${DB.skills.length} 个`;
+}
+
+/* ---------------- 启动 ---------------- */
+renderTeams(); renderHeroes(); renderSkills(); renderDataStat();
+</script>
+</body>
+</html>
