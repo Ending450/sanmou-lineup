@@ -227,6 +227,7 @@ function fresh() {
     initialSkills: [...PRESET.skills],
     heroes: [], skills: [],         // 仓库
     round: 1,                        // 1..7
+    started: false,
     support: { hero: "", skills: [] },
     picked: [],
   };
@@ -357,7 +358,7 @@ function renderInitial() {
 let OFFERS = [["", "", ""], ["", "", ""], ["", "", ""]];
 
 function renderRound() {
-  const started = S.round >= 1 && (S.heroes.length + S.skills.length > 0 || S.picked.length > 0 || S.round > 1);
+  const started = !!S.started;
   $("#roundCard").style.display = started ? "" : "none";
   if (!started) return;
 
@@ -483,6 +484,7 @@ function renderTeams() {
   $("#teams").innerHTML = teams.map((t, i) => {
     const sk = t.flatMap((n) => asg[n] || []);
     const sc = scoreTeam(t, sk);
+    const tb = activeBonds(t);
     const color = sc.total >= 75 ? "var(--ok)" : sc.total >= 60 ? "var(--gold)" : "var(--warn)";
     return `<div class="team"><h4>队伍 ${i + 1}<span style="color:${color};font-weight:700">${sc.n ? sc.total : "—"}</span></h4>
       ${t.length ? t.map((n, si) => {
@@ -492,6 +494,7 @@ function renderTeams() {
           <span class="tag">${h.troop || "?"}</span>
           <span class="skills">${(asg[n] || []).join(" / ") || "—"}</span></div>`;
       }).join("") : '<div class="muted">空</div>'}
+      ${tb.length ? `<div class="kv" style="margin-top:6px;color:var(--gold)">🔗 ${tb.map(x => x.name).join(" / ")}</div>` : ""}
     </div>`;
   }).join("");
 
@@ -525,6 +528,7 @@ function exportImage() {
   teams.forEach((t, i) => {
     const sk = t.flatMap((n) => asg[n] || []);
     const sc = scoreTeam(t, sk);
+    const tb = activeBonds(t);
     g.fillStyle = sc.total >= 75 ? "#4ec9a5" : sc.total >= 60 ? "#e8b04b" : "#f0883e";
     g.font = "bold 19px 'Microsoft YaHei',sans-serif";
     g.fillText(`队伍 ${i + 1}　${sc.n ? sc.total + " 分" : "空"}`, pad, y + 20);
@@ -606,7 +610,7 @@ document.querySelectorAll("nav button").forEach((b) => {
 $("#btnLoadPreset").onclick = () => { S.initialHeroes = [...PRESET.heroes]; S.initialSkills = [...PRESET.skills]; save(); renderAll(); };
 $("#btnAddHero").onclick = () => { const n = prompt("武将名"); if (n && HERO[n]) { S.initialHeroes.push(n); save(); renderAll(); } else if (n) alert("库里没有"); };
 $("#btnAddSkill").onclick = () => { const n = prompt("战法名"); if (n && SKILL[n]) { S.initialSkills.push(n); save(); renderAll(); } else if (n) alert("库里没有"); };
-$("#btnStart").onclick = () => { S.heroes = []; S.skills = []; S.round = 1; S.picked = []; OFFERS = [["", "", ""], ["", "", ""], ["", "", ""]]; save(); renderAll(); };
+$("#btnStart").onclick = () => { S.started = true; S.heroes = []; S.skills = []; S.round = 1; S.picked = []; OFFERS = [["", "", ""], ["", "", ""], ["", "", ""]]; save(); renderAll(); };
 $("#btnAnalyze").onclick = analyze;
 $("#btnSkip").onclick = () => { S.round = Math.min(S.round + 1, 8); save(); renderAll(); };
 $("#btnAuto").onclick = renderTeams;
